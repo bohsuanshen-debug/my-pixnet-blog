@@ -229,7 +229,11 @@ export const getAllPosts = cache(async (): Promise<BlogPost[]> => {
       }
 
       const posts = allPages
-        .filter((page: any) => page.properties && page.object === "page")
+        .filter((page: any) => {
+          if (!page.properties || page.object !== "page") return false;
+          const status = page.properties["發佈狀態"]?.select?.name;
+          return status === "已發佈";
+        })
         .map(mapNotionPageToPost)
         .filter((post) => {
           const t = post.title.trim();
