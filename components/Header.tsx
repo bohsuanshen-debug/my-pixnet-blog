@@ -74,12 +74,12 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-white/40 bg-white/30 backdrop-blur-2xl shadow-[0_4px_20px_rgb(0,0,0,0.03)] dark:border-slate-800/60 dark:bg-slate-950/30 dark:backdrop-blur-2xl transition-colors">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="group flex items-center gap-2.5 shrink-0">
-          <div className="relative h-9 w-9 overflow-hidden rounded-lg shadow-sm border border-white/60 dark:border-slate-700 group-hover:ring-2 group-hover:ring-amber-500 transition-all">
+          <div className="relative h-11 w-11 sm:h-12 sm:w-12 overflow-hidden rounded-xl shadow-sm border border-white/60 dark:border-slate-700 group-hover:ring-2 group-hover:ring-amber-500 transition-all">
             <Image
               src="/logo.jpg"
               alt="影視戴爾瑞 Logo"
               fill
-              sizes="36px"
+              sizes="48px"
               className="object-cover"
               priority
             />
