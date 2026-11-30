@@ -73,6 +73,18 @@ export default function RootLayout({
 
         {/* ── Vercel Speed Insights ── */}
         <SpeedInsights />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "影視戴爾瑞",
+              alternateName: "Movies Diary",
+              url: "https://www.bhmoviediary.com",
+            }),
+          }}
+        />
       </body>
     </html>
   );
