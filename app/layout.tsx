@@ -4,9 +4,12 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { getSiteUrl } from "@/lib/utils";
+
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://bhmoviediary.com"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "影視戴爾瑞 | 電影影集心得分享",
     template: "%s | 影視戴爾瑞",
@@ -81,7 +84,7 @@ export default function RootLayout({
               "@type": "WebSite",
               name: "影視戴爾瑞",
               alternateName: "Movies Diary",
-              url: "https://www.bhmoviediary.com",
+              url: siteUrl,
             }),
           }}
         />

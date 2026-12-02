@@ -1,8 +1,9 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/notion";
+import { getSiteUrl } from "@/lib/utils";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bhmoviediary.com";
+  const siteUrl = getSiteUrl();
   const posts = await getAllPosts();
 
   const postsEntries: MetadataRoute.Sitemap = posts.map((post) => ({

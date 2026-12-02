@@ -1,8 +1,15 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/notion";
 import FeaturedHero from "@/components/FeaturedHero";
 import PostFilterSection from "@/components/PostFilterSection";
 import HomeShareSection from "@/components/HomeShareSection";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 // Vercel ISR: 每 60 秒在背景增量重新驗證一次，讓 Notion 更新在 1 分鐘內快速同步
 export const revalidate = 60;

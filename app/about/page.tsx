@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   title: "關於《影視戴爾瑞》與沈伯｜影視戴爾瑞",
   description:
     "關於《影視戴爾瑞》的觀影理念與雙指標評分系統，以及創作者沈伯（aka シン）——北漂社畜、接案剪輯師兼專業鏟屎官的影視生活日常。",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {

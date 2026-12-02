@@ -5,6 +5,9 @@ import { Mail, MessageSquare, Share2, AlertCircle } from "lucide-react";
 export const metadata: Metadata = {
   title: "聯絡我們 (Contact Us)",
   description: "影視戴爾瑞合作洽詢、影評邀稿、版權問題與讀者反饋管道。",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {

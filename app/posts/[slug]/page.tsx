@@ -9,7 +9,7 @@ import AdSense from "@/components/AdSense";
 import AmbientPostLayout from "@/components/AmbientPostLayout";
 import ShareSection from "@/components/ShareSection";
 import CommentSection from "@/components/CommentSection";
-import { formatDate } from "@/lib/utils";
+import { formatDate, getSiteUrl } from "@/lib/utils";
 import { ArrowLeft, Calendar, Film, Sparkles } from "lucide-react";
 
 // 快取 60 秒，讓 Notion 修改後的內容與評分在 1 分鐘內快速同步生效
@@ -326,7 +326,7 @@ export async function generateMetadata({
       return { title: "文章不存在" };
     }
 
-    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://bhmoviediary.com").replace(/\/$/, "");
+    const siteUrl = getSiteUrl();
     const postUrl = `${siteUrl}/posts/${post.slug}`;
     const pureWorkTitle = extractCardTitle(post.title);
 
@@ -416,7 +416,7 @@ export default async function PostPage({
   const pureWorkTitle = extractCardTitle(post.title);
   const seoDescription = post.excerpt || extractSeoDescriptionFromBlocks(blocks, pureWorkTitle);
 
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://bhmoviediary.com").replace(/\/$/, "");
+  const siteUrl = getSiteUrl();
   const postUrl = `${siteUrl}/posts/${post.slug}`;
 
   const isTvSeries =

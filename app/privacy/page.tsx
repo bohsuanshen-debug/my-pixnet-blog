@@ -6,6 +6,9 @@ import { ShieldCheck, Lock, Eye, FileText, Bell } from "lucide-react";
 export const metadata: Metadata = {
   title: "隱私權政策 (Privacy Policy)",
   description: "影視戴爾瑞網站之隱私權保護政策、Cookie 使用與第三方廣告合作條款說明。",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 export default function PrivacyPage() {
