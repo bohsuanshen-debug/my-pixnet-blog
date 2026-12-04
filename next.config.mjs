@@ -37,6 +37,18 @@ const nextConfig = {
         protocol: 'https',
         hostname: '**.pixnet.net',
       },
+      {
+        protocol: 'https',
+        hostname: 'upload.wikimedia.org',
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.ytimg.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.panavision.com',
+      },
     ],
   },
 };
