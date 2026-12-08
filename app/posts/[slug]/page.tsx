@@ -432,6 +432,31 @@ export default async function PostPage({
     ? "TVSeries"
     : "Movie";
 
+  const ratingEntry =
+    post.watchScore !== undefined
+      ? {
+          "@type": "Rating",
+          ratingValue: post.watchScore,
+          bestRating: 100,
+          worstRating: 0,
+          description: "超主觀評分（滿分 100 分）",
+        }
+      : post.recommendScore !== undefined
+      ? {
+          "@type": "Rating",
+          ratingValue: post.recommendScore,
+          bestRating: 10,
+          worstRating: 0,
+          description: "爆米花指數（滿分 10 分）",
+        }
+      : undefined;
+
+  const categoryName = post.category || "影評分享";
+  const categoryUrl =
+    post.category && post.category !== "未分類"
+      ? `${siteUrl}/?category=${encodeURIComponent(post.category)}`
+      : siteUrl;
+
   const jsonLd: Record<string, any> = {
     "@context": "https://schema.org",
     "@graph": [
@@ -452,10 +477,13 @@ export default async function PostPage({
         author: {
           "@type": "Person",
           name: "戴爾瑞",
+          alternateName: "沈伯",
+          url: `${siteUrl}/about`,
         },
         publisher: {
           "@type": "Organization",
           name: "影視戴爾瑞",
+          url: siteUrl,
           logo: {
             "@type": "ImageObject",
             url: `${siteUrl}/logo.jpg`,
@@ -466,13 +494,25 @@ export default async function PostPage({
       {
         "@type": "Review",
         "@id": `${postUrl}#review`,
-        name: post.title,
+        name: `${pureWorkTitle} 影評｜${post.title}`,
         reviewBody: seoDescription,
         datePublished: post.date,
         inLanguage: "zh-TW",
+        url: postUrl,
         author: {
           "@type": "Person",
           name: "戴爾瑞",
+          alternateName: "沈伯",
+          url: `${siteUrl}/about`,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "影視戴爾瑞",
+          url: siteUrl,
+          logo: {
+            "@type": "ImageObject",
+            url: `${siteUrl}/logo.jpg`,
+          },
         },
         itemReviewed: {
           "@type": reviewedItemType,
@@ -480,16 +520,31 @@ export default async function PostPage({
           ...(post.releaseYear ? { dateCreated: post.releaseYear } : {}),
           ...(post.coverImage ? { image: post.coverImage } : {}),
         },
-        ...(post.watchScore !== undefined
-          ? {
-              reviewRating: {
-                "@type": "Rating",
-                ratingValue: post.watchScore,
-                bestRating: 100,
-                worstRating: 0,
-              },
-            }
-          : {}),
+        ...(ratingEntry ? { reviewRating: ratingEntry } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${postUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "首頁",
+            item: siteUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: categoryName,
+            item: categoryUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: pureWorkTitle,
+            item: postUrl,
+          },
+        ],
       },
     ],
   };
