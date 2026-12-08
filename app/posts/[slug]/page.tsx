@@ -443,6 +443,8 @@ export default async function PostPage({
         datePublished: post.date,
         dateModified: post.date,
         inLanguage: "zh-TW",
+        ...(post.category ? { articleSection: post.category } : {}),
+        ...(post.tags?.length ? { keywords: post.tags } : {}),
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": postUrl,
