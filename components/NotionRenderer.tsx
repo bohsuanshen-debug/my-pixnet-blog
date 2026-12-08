@@ -163,7 +163,7 @@ export function RenderRichText(props: RenderRichTextProps) {
 }
 
 /**
-- 判斷是否為《作品名》(English Title, 2021) 這類置中作品資訊標題行
+ * 判斷是否為《作品名》(English Title, 2021) 這類置中作品資訊標題行
  */
 function isCenteredWorkCaptionLine(plainText: string): boolean {
   const trimmed = plainText.trim();
@@ -174,7 +174,7 @@ function isCenteredWorkCaptionLine(plainText: string): boolean {
 }
 
 /**
-- 判斷是否為文末 FB / IG 社群按讚推廣單行句子（手機版自動縮小字體以維持不折行）
+ * 判斷是否為文末 FB / IG 社群按讚推廣單行句子（手機版自動縮小字體以維持不折行）
  */
 function isSocialPromoLine(plainText: string): boolean {
   const trimmed = plainText.trim();
@@ -258,8 +258,8 @@ function CodeBlock({ block }: { block: any }) {
 }
 
 /**
-- 全站插圖統一寬度、左右兩邊對齊且置中（高度依圖片比例自然延伸）
-- 優先使用 Notion 圖片說明（Caption）作為 alt 替代文字，提升圖片搜尋語意
+ * 全站插圖統一寬度、左右兩邊對齊且置中（高度依圖片比例自然延伸）
+ * 移除捲動時較耗重繪的模糊與縮放特效，加快內文劇照渲染速度
  */
 function ImageBlock({ block }: { block: any }) {
   const image = block.image;
@@ -278,12 +278,13 @@ function ImageBlock({ block }: { block: any }) {
 
   return (
     <figure className="my-6 flex flex-col items-center">
-      <div className="mx-auto w-full max-w-[330px] sm:max-w-[370px] overflow-hidden rounded-2xl border border-white/60 bg-white/40 p-1.5 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5">
+      <div className="mx-auto w-full max-w-[330px] sm:max-w-[370px] overflow-hidden rounded-2xl border border-white/60 bg-white/60 p-1.5 shadow-sm dark:border-white/10 dark:bg-slate-900/60">
         <img
           src={src}
           alt={caption || "影視戴爾瑞影評插圖"}
           loading="lazy"
-          className="w-full h-auto rounded-xl object-contain transition-transform duration-300 hover:scale-[1.008]"
+          decoding="async"
+          className="w-full h-auto rounded-xl object-contain"
         />
       </div>
       {caption && (
@@ -390,7 +391,6 @@ export default function NotionRenderer({
           }
         }
 
-        // 海報下方《作品名》(English Title, Year) 小標：置中且手機版自動縮放保持單行
         if (isCenteredWorkCaptionLine(plainText)) {
           renderedElements.push(
             <p
@@ -403,7 +403,6 @@ export default function NotionRenderer({
           break;
         }
 
-        // 文末 FB / Instagram 按讚導流句：手機版自動縮放字級保持同一行，桌機版維持 18px
         if (isSocialPromoLine(plainText)) {
           renderedElements.push(
             <p
@@ -430,7 +429,9 @@ export default function NotionRenderer({
       case "heading_1":
       case "heading_2": {
         const richText = block[type]?.rich_text;
-        const text = richText?.map((r: NotionRichText) => r.text?.content || "").join("") || "";
+        const text =
+          richText?.map((r: NotionRichText) => r.text?.content || "").join("") ||
+          "";
         const isCenteredTitle = isCenteredWorkCaptionLine(text);
 
         renderedElements.push(
@@ -451,7 +452,9 @@ export default function NotionRenderer({
 
       case "heading_3": {
         const richText = block.heading_3?.rich_text;
-        const text = richText?.map((r: NotionRichText) => r.text?.content || "").join("") || "";
+        const text =
+          richText?.map((r: NotionRichText) => r.text?.content || "").join("") ||
+          "";
         const isCenteredTitle = isCenteredWorkCaptionLine(text);
 
         renderedElements.push(
