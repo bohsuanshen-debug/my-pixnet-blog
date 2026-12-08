@@ -10,14 +10,18 @@ const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "影視戴爾瑞",
   title: {
     default: "影視戴爾瑞 | 電影影集心得分享",
     template: "%s | 影視戴爾瑞",
   },
-  description: "紀錄影視感動瞬間。分享電影、影集心得，喜歡的朋友快到 FB 給【影視戴爾瑞】一個讚！",
+  description:
+    "紀錄影視感動瞬間。分享電影、影集心得，喜歡的朋友快到 FB 給【影視戴爾瑞】一個讚！",
   authors: [{ name: "戴爾瑞" }],
   verification: {
-    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "12fb8cUsqPU1kryC7D5aWM28QHxpY6yti1lAOWG4kkI",
+    google:
+      process.env.NEXT_PUBLIC_GSC_VERIFICATION ||
+      "12fb8cUsqPU1kryC7D5aWM28QHxpY6yti1lAOWG4kkI",
   },
   icons: {
     icon: [
@@ -37,8 +41,16 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "影視戴爾瑞",
     title: "影視戴爾瑞 | 電影影集心得分享",
-    description: "紀錄影視感動瞬間。分享電影、影集心得，喜歡的朋友快到 FB 給【影視戴爾瑞】一個讚！",
-    images: [{ url: "/logo.jpg", width: 1024, height: 1024, alt: "影視戴爾瑞 Logo" }],
+    description:
+      "紀錄影視感動瞬間。分享電影、影集心得，喜歡的朋友快到 FB 給【影視戴爾瑞】一個讚！",
+    images: [
+      {
+        url: "/logo.jpg",
+        width: 1024,
+        height: 1024,
+        alt: "影視戴爾瑞 Logo",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -56,6 +68,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "影視戴爾瑞",
+    alternateName: ["Movies Diary", "bh's movie diary", "bhmoviediary"],
+    url: siteUrl,
+  };
+
   return (
     <html lang="zh-TW" className="scroll-smooth">
       <head>
@@ -79,13 +99,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: "影視戴爾瑞",
-              alternateName: "Movies Diary",
-              url: siteUrl,
-            }),
+            __html: JSON.stringify(websiteJsonLd),
           }}
         />
       </body>
