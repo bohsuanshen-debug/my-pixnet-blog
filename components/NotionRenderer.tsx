@@ -163,7 +163,7 @@ export function RenderRichText(props: RenderRichTextProps) {
 }
 
 /**
- * 判斷是否為《作品名》(English Title, 2021) 這類置中作品資訊標題行
+- 判斷是否為《作品名》(English Title, 2021) 這類置中作品資訊標題行
  */
 function isCenteredWorkCaptionLine(plainText: string): boolean {
   const trimmed = plainText.trim();
@@ -174,7 +174,7 @@ function isCenteredWorkCaptionLine(plainText: string): boolean {
 }
 
 /**
- * 判斷是否為文末 FB / IG 社群按讚推廣單行句子（手機版自動縮小字體以維持不折行）
+- 判斷是否為文末 FB / IG 社群按讚推廣單行句子（手機版自動縮小字體以維持不折行）
  */
 function isSocialPromoLine(plainText: string): boolean {
   const trimmed = plainText.trim();
@@ -258,7 +258,8 @@ function CodeBlock({ block }: { block: any }) {
 }
 
 /**
- * 全站插圖統一寬度、左右兩邊對齊且置中（高度依圖片比例自然延伸）
+- 全站插圖統一寬度、左右兩邊對齊且置中（高度依圖片比例自然延伸）
+- 優先使用 Notion 圖片說明（Caption）作為 alt 替代文字，提升圖片搜尋語意
  */
 function ImageBlock({ block }: { block: any }) {
   const image = block.image;
@@ -269,7 +270,9 @@ function ImageBlock({ block }: { block: any }) {
     src = image.file?.url || "";
   }
 
-  const caption = image?.caption?.[0]?.plain_text || "";
+  const caption = Array.isArray(image?.caption)
+    ? image.caption.map((c: any) => c?.plain_text || "").join("").trim()
+    : "";
 
   if (!src) return null;
 
@@ -278,7 +281,7 @@ function ImageBlock({ block }: { block: any }) {
       <div className="mx-auto w-full max-w-[330px] sm:max-w-[370px] overflow-hidden rounded-2xl border border-white/60 bg-white/40 p-1.5 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5">
         <img
           src={src}
-          alt={caption || "文章插圖"}
+          alt={caption || "影視戴爾瑞影評插圖"}
           loading="lazy"
           className="w-full h-auto rounded-xl object-contain transition-transform duration-300 hover:scale-[1.008]"
         />
@@ -433,7 +436,7 @@ export default function NotionRenderer({
         renderedElements.push(
           <h2
             key={block.id}
-            id={encodeURIComponent(text)}
+            id={text ? encodeURIComponent(text) : undefined}
             className={`mt-11 mb-4 font-serif font-bold tracking-tight text-slate-900 dark:text-slate-100 border-b border-slate-100 dark:border-slate-800 pb-2 ${
               isCenteredTitle
                 ? "text-center text-[clamp(0.8rem,3.6vw,1.5rem)] sm:text-2xl md:text-[26px] sm:whitespace-normal whitespace-nowrap"
@@ -454,7 +457,7 @@ export default function NotionRenderer({
         renderedElements.push(
           <h3
             key={block.id}
-            id={encodeURIComponent(text)}
+            id={text ? encodeURIComponent(text) : undefined}
             className={`mt-8 mb-3.5 font-serif font-semibold tracking-tight text-slate-800 dark:text-slate-200 ${
               isCenteredTitle
                 ? "text-center text-[clamp(0.78rem,3.6vw,1.35rem)] sm:text-xl md:text-2xl sm:whitespace-normal whitespace-nowrap"
