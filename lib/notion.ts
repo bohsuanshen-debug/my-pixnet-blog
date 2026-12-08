@@ -134,6 +134,41 @@ function parseManualRecommendations(props: Record<string, any>, tags: string[]):
   return Array.from(new Set(targets));
 }
 
+function extractFileUrl(fileItem: any): string {
+  if (!fileItem || typeof fileItem !== "object") return "";
+  return fileItem.type === "external"
+    ? fileItem.external?.url || ""
+    : fileItem.file?.url || "";
+}
+
+function extractCoverImage(page: any, props: Record<string, any>): string {
+  // 1. 優先讀取明確指定的封面／海報欄位
+  const priorityKeys = ["封面", "Cover", "海報", "Poster"];
+  for (const key of priorityKeys) {
+    const prop = props[key];
+    if (prop?.type === "files" && Array.isArray(prop.files) && prop.files.length > 0) {
+      const url = extractFileUrl(prop.files[0]);
+      if (url) return url;
+    }
+  }
+
+  // 2. 次要讀取 Notion 頁面頂部 Cover
+  if (page?.cover) {
+    const pageCoverUrl = extractFileUrl(page.cover);
+    if (pageCoverUrl) return pageCoverUrl;
+  }
+
+  // 3. 最後退回第一個有內容的 files 欄位
+  const fileProp = Object.values(props).find(
+    (p: any) => p?.type === "files" && Array.isArray(p.files) && p.files.length > 0
+  ) as any;
+  if (fileProp) {
+    return extractFileUrl(fileProp.files[0]);
+  }
+
+  return "";
+}
+
 function mapNotionPageToPost(page: any): BlogPost {
   const props = page.properties || {};
   const title =
@@ -160,26 +195,7 @@ function mapNotionPageToPost(page: any): BlogPost {
     if (titleYear) releaseYear = titleYear[0];
   }
 
-  // 同時支援 Notion 頁面頂部 Cover 與資料庫的 Files 圖片欄位
-  let coverImage = "";
-  if (page.cover) {
-    coverImage =
-      page.cover.type === "external"
-        ? page.cover.external?.url || ""
-        : page.cover.file?.url || "";
-  }
-  if (!coverImage) {
-    const fileProp = Object.values(props).find(
-      (p: any) => p?.type === "files" && Array.isArray(p.files) && p.files.length > 0
-    ) as any;
-    if (fileProp) {
-      const firstFile = fileProp.files[0];
-      coverImage =
-        firstFile.type === "external"
-          ? firstFile.external?.url || ""
-          : firstFile.file?.url || "";
-    }
-  }
+  const coverImage = extractCoverImage(page, props);
 
   return {
     id: page.id,
@@ -198,7 +214,7 @@ function mapNotionPageToPost(page: any): BlogPost {
 }
 
 /**
- * 查詢所有文章列表（若 Notion API 暫時異常，直接丟出 Error 讓 Vercel 保留舊快取，絕不回傳空陣列洗掉首頁）
+ * 查詢所有已發佈文章列表（若 Notion API 暫時異常，直接丟出 Error 讓 Vercel 保留舊快取，絕不回傳空陣列洗掉首頁）
  */
 export const getAllPosts = cache(async (): Promise<BlogPost[]> => {
   if (!DATABASE_ID) {
@@ -217,6 +233,12 @@ export const getAllPosts = cache(async (): Promise<BlogPost[]> => {
         const queryParams: any = {
           database_id: DATABASE_ID,
           page_size: 100,
+          filter: {
+            property: "發佈狀態",
+            select: {
+              equals: "已發佈",
+            },
+          },
         };
         if (cursor) {
           queryParams.start_cursor = cursor;
@@ -285,6 +307,10 @@ export const getPostBySlug = cache(async (slug: string): Promise<BlogPost | null
     try {
       const page: any = await notion.pages.retrieve({ page_id: cleanSlug });
       if (page && page.properties && !page.archived && !page.in_trash) {
+        const status = page.properties?.["發佈狀態"]?.select?.name;
+        if (status && status !== "已發佈") {
+          return null;
+        }
         const mapped = mapNotionPageToPost(page);
         return mapped.title.trim() !== "" ? mapped : null;
       }
@@ -348,6 +374,4 @@ export const getPageBlocks = cache(async (blockId: string): Promise<NotionBlock[
       );
     }
   }
-
-  return blocks;
 });
