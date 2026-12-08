@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/notion";
+import { getSiteUrl } from "@/lib/utils";
 import FeaturedHero from "@/components/FeaturedHero";
 import PostFilterSection from "@/components/PostFilterSection";
 import HomeShareSection from "@/components/HomeShareSection";
@@ -16,6 +17,50 @@ export const revalidate = 60;
 
 export default async function HomePage() {
   const posts = await getAllPosts();
+  const siteUrl = getSiteUrl().replace(/\/+$/, "");
+  const featuredPosts = posts.slice(0, 10);
+
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${siteUrl}#homepage`,
+        url: siteUrl,
+        name: "影視戴爾瑞｜原創影評、劇評與電玩心得",
+        description:
+          "沈伯（戴爾瑞）的原創影評、劇評與電玩深度心得網站，提供超主觀評分（100分制）與爆米花指數（10分制）雙指標參考。",
+        inLanguage: "zh-TW",
+        isPartOf: {
+          "@id": `${siteUrl}#website`,
+        },
+        ...(featuredPosts.length > 0
+          ? {
+              mainEntity: {
+                "@id": `${siteUrl}#itemlist`,
+              },
+            }
+          : {}),
+      },
+      ...(featuredPosts.length > 0
+        ? [
+            {
+              "@type": "ItemList",
+              "@id": `${siteUrl}#itemlist`,
+              name: "影視戴爾瑞最新影評精選",
+              itemListOrder: "https://schema.org/ItemListOrderDescending",
+              numberOfItems: featuredPosts.length,
+              itemListElement: featuredPosts.map((post, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                url: `${siteUrl}/posts/${post.slug}`,
+                name: post.title,
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
 
   return (
     <div
@@ -29,6 +74,11 @@ export default async function HomePage() {
         `,
       }}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
+
       <div className="mx-auto max-w-5xl px-4 py-8 sm:py-10 sm:px-6 relative z-10">
         {posts.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center text-slate-500 dark:border-slate-800 bg-white/70 backdrop-blur-md dark:bg-slate-900/60">
