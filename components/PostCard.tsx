@@ -30,7 +30,7 @@ export default function PostCard({ post }: { post: BlogPost }) {
   const { mainTitle, subtitle } = parseMovieTitleAndSubtitle(post.title);
 
   return (
-    <article className="group relative flex lg:flex-row-reverse items-stretch justify-between gap-4 sm:gap-5 overflow-hidden rounded-2xl border border-white/50 bg-white/25 lg:border-slate-200/80 lg:bg-white p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:shadow-sm backdrop-blur-2xl lg:backdrop-blur-none transition-all duration-300 hover:-translate-y-1 hover:border-white lg:hover:border-slate-300 hover:bg-white/40 lg:hover:bg-white hover:shadow-xl dark:border-slate-700/40 dark:bg-slate-900/25 dark:lg:bg-slate-900 dark:backdrop-blur-2xl dark:hover:border-slate-500 dark:hover:bg-slate-900/40">
+    <article className="group relative flex lg:flex-row-reverse items-stretch justify-between gap-4 sm:gap-5 overflow-hidden rounded-2xl border border-white/50 bg-white/25 p-4 sm:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/40 hover:shadow-xl dark:border-slate-700/40 dark:bg-slate-900/25 dark:backdrop-blur-2xl dark:hover:border-slate-500 dark:hover:bg-slate-900/40">
       {/* 左側：文章元資料、放大的片名、單行副標；底部評分指標貼齊封面 */}
       <div className="flex flex-1 min-w-0 flex-col justify-between">
         <div className="min-w-0">

@@ -64,7 +64,7 @@ export default async function HomePage() {
 
   return (
     <div
-      className="min-h-screen transition-colors relative overflow-hidden bg-[#EBEBD8] lg:bg-[#F8F9FA] dark:bg-slate-950"
+      className="min-h-screen transition-colors relative overflow-hidden bg-[#EBEBD8] dark:bg-slate-950"
       style={{
         backgroundImage: `
           radial-gradient(at 10% 15%, rgba(155, 166, 133, 0.45) 0px, transparent 50%),

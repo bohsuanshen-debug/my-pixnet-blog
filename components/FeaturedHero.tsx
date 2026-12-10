@@ -87,7 +87,7 @@ function HeroSecondary({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/posts/${post.slug}`}
-      className="group relative block lg:flex lg:items-stretch lg:gap-4 overflow-hidden rounded-2xl bg-slate-900 lg:bg-white lg:p-3.5 lg:border lg:border-slate-200/80 dark:lg:bg-slate-900 dark:lg:border-slate-800 shadow hover:shadow-lg transition-shadow duration-300 focus:outline-none"
+      className="group relative block lg:flex lg:items-stretch lg:gap-4 overflow-hidden rounded-2xl bg-slate-900 lg:bg-white/25 lg:p-3.5 lg:border lg:border-white/50 lg:backdrop-blur-2xl lg:hover:bg-white/40 lg:hover:border-white dark:lg:bg-slate-900/25 dark:lg:border-slate-700/40 shadow hover:shadow-lg transition-all duration-300 focus:outline-none"
     >
       {/* 封面圖 */}
       <div className="relative h-44 sm:h-52 lg:h-auto lg:min-h-[140px] lg:w-44 lg:shrink-0 lg:rounded-xl lg:overflow-hidden w-full">
