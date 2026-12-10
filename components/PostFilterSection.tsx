@@ -100,7 +100,7 @@ export default function PostFilterSection(props: PostFilterSectionProps) {
     null
   );
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const POSTS_PER_PAGE = 16;
+  const POSTS_PER_PAGE = 18;
 
   const controlsRef = useRef<HTMLDivElement>(null);
 
