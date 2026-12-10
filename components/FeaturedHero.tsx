@@ -71,7 +71,7 @@ function HeroMain({ post }: { post: BlogPost }) {
         </div>
 
         {/* 標題 */}
-        <h2 className="font-serif text-xl sm:text-2xl md:text-3xl font-bold leading-snug text-white group-hover:text-amber-100 transition-colors line-clamp-2">
+        <h2 className="font-serif text-xl sm:text-2xl md:text-3xl lg:text-2xl font-bold leading-snug text-white group-hover:text-amber-100 transition-colors line-clamp-2 lg:line-clamp-none">
           {post.title}
         </h2>
       </div>
@@ -144,7 +144,7 @@ function HeroSecondary({ post }: { post: BlogPost }) {
       {/* 電腦版右側白底文字區 */}
       <div className="hidden lg:flex lg:flex-1 lg:min-w-0 lg:flex-col lg:justify-between lg:py-1">
         <div>
-          <h3 className="font-sans text-lg font-bold leading-snug text-slate-900 dark:text-slate-100 group-hover:text-[#455230] dark:group-hover:text-amber-400 transition-colors line-clamp-2">
+          <h3 className="font-sans text-lg font-bold leading-snug text-slate-900 dark:text-slate-100 group-hover:text-[#455230] dark:group-hover:text-amber-400 transition-colors">
             {post.title}
           </h3>
           {post.excerpt && (
