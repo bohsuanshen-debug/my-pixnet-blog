@@ -13,17 +13,17 @@ function HeroMain({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/posts/${post.slug}`}
-      className="group relative block w-full overflow-hidden rounded-2xl bg-slate-900 shadow-lg hover:shadow-xl transition-shadow duration-300 focus:outline-none"
+      className="group relative block w-full lg:h-full overflow-hidden rounded-2xl bg-slate-900 shadow-lg hover:shadow-xl transition-shadow duration-300 focus:outline-none"
     >
       {/* 背景封面圖 */}
-      <div className="relative h-[340px] sm:h-[420px] md:h-[500px] lg:h-full lg:min-h-[360px] w-full">
+      <div className="relative h-[340px] sm:h-[420px] md:h-[500px] lg:h-[540px] w-full lg:bg-slate-950">
         {post.coverImage ? (
           <Image
             src={post.coverImage}
             alt={post.title}
             fill
             sizes="(max-width: 768px) 100vw, 960px"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 brightness-75"
+            className="object-cover lg:object-contain transition-transform duration-700 ease-out group-hover:scale-105 brightness-75 lg:brightness-90"
             priority
           />
         ) : (
@@ -87,10 +87,10 @@ function HeroSecondary({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/posts/${post.slug}`}
-      className="group relative block lg:flex lg:items-stretch lg:gap-4 overflow-hidden rounded-2xl bg-slate-900 lg:bg-white/25 lg:p-3.5 lg:border lg:border-white/50 lg:backdrop-blur-2xl lg:hover:bg-white/40 lg:hover:border-white dark:lg:bg-slate-900/25 dark:lg:border-slate-700/40 shadow hover:shadow-lg transition-all duration-300 focus:outline-none"
+      className="group relative block lg:flex lg:flex-1 lg:items-stretch lg:gap-5 overflow-hidden rounded-2xl bg-slate-900 lg:bg-white/25 lg:p-5 lg:border lg:border-white/50 lg:backdrop-blur-2xl lg:hover:bg-white/40 lg:hover:border-white dark:lg:bg-slate-900/25 dark:lg:border-slate-700/40 shadow hover:shadow-lg transition-all duration-300 focus:outline-none"
     >
       {/* 封面圖 */}
-      <div className="relative h-44 sm:h-52 lg:h-auto lg:min-h-[140px] lg:w-44 lg:shrink-0 lg:rounded-xl lg:overflow-hidden w-full">
+      <div className="relative h-44 sm:h-52 lg:h-auto lg:min-h-[210px] lg:w-64 lg:shrink-0 lg:rounded-xl lg:overflow-hidden w-full">
         {post.coverImage ? (
           <Image
             src={post.coverImage}
@@ -142,13 +142,13 @@ function HeroSecondary({ post }: { post: BlogPost }) {
       </div>
 
       {/* 電腦版右側白底文字區 */}
-      <div className="hidden lg:flex lg:flex-1 lg:min-w-0 lg:flex-col lg:justify-between lg:py-0.5">
+      <div className="hidden lg:flex lg:flex-1 lg:min-w-0 lg:flex-col lg:justify-between lg:py-1">
         <div>
-          <h3 className="font-sans text-base font-bold leading-snug text-slate-900 dark:text-slate-100 group-hover:text-[#455230] dark:group-hover:text-amber-400 transition-colors line-clamp-2">
+          <h3 className="font-sans text-lg font-bold leading-snug text-slate-900 dark:text-slate-100 group-hover:text-[#455230] dark:group-hover:text-amber-400 transition-colors line-clamp-2">
             {post.title}
           </h3>
           {post.excerpt && (
-            <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+            <p className="mt-2 text-sm text-slate-700 dark:text-slate-300 line-clamp-3 leading-relaxed">
               {post.excerpt}
             </p>
           )}
@@ -197,13 +197,13 @@ export default function FeaturedHero({ posts }: { posts: BlogPost[] }) {
 
       <div className="lg:grid lg:grid-cols-12 lg:gap-5 lg:items-stretch">
         {/* Hero 主卡 */}
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-5">
           <HeroMain post={hero} />
         </div>
 
         {/* 次要精選（電腦版右側上下排列，手機版維持下方並排） */}
         {secondaryPosts.length > 0 && (
-          <div className={`mt-4 lg:mt-0 lg:col-span-6 grid gap-4 ${secondaryPosts.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1"}`}>
+          <div className={`mt-4 lg:mt-0 lg:col-span-7 grid lg:flex lg:flex-col gap-4 ${secondaryPosts.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}`}>
             {secondaryPosts.map((post) => (
               <HeroSecondary key={post.id} post={post} />
             ))}
