@@ -64,7 +64,7 @@ export default async function HomePage() {
 
   return (
     <div
-      className="min-h-screen transition-colors relative overflow-hidden bg-[#EBEBD8] dark:bg-slate-950"
+      className="min-h-screen transition-colors relative overflow-hidden bg-[#EBEBD8] lg:bg-[#F8F9FA] dark:bg-slate-950"
       style={{
         backgroundImage: `
           radial-gradient(at 10% 15%, rgba(155, 166, 133, 0.45) 0px, transparent 50%),
@@ -79,7 +79,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
 
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:py-10 sm:px-6 relative z-10">
+      <div className="mx-auto max-w-5xl lg:max-w-7xl px-4 py-8 sm:py-10 sm:px-6 relative z-10">
         {posts.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center text-slate-500 dark:border-slate-800 bg-white/70 backdrop-blur-md dark:bg-slate-900/60">
             尚未發現發布的文章，請確認 Notion Database 已正確設定並公開發布。

@@ -71,8 +71,8 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/40 bg-white/30 backdrop-blur-2xl shadow-[0_4px_20px_rgb(0,0,0,0.03)] dark:border-slate-800/60 dark:bg-slate-950/30 dark:backdrop-blur-2xl transition-colors">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-50 w-full border-b border-white/40 bg-white/30 lg:border-slate-200/80 lg:bg-white/95 backdrop-blur-2xl shadow-[0_4px_20px_rgb(0,0,0,0.03)] dark:border-slate-800/60 dark:bg-slate-950/30 dark:lg:bg-slate-950/90 dark:backdrop-blur-2xl transition-colors">
+      <div className="mx-auto flex h-16 max-w-5xl lg:max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="group flex items-center gap-2.5 shrink-0">
           <div className="relative h-9 w-9 sm:h-10 sm:w-10 shrink-0 overflow-hidden rounded-lg shadow-sm border border-white/60 dark:border-slate-700 group-hover:ring-2 group-hover:ring-amber-500 transition-all">
             <Image

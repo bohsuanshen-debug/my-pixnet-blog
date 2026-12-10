@@ -16,7 +16,7 @@ function HeroMain({ post }: { post: BlogPost }) {
       className="group relative block w-full overflow-hidden rounded-2xl bg-slate-900 shadow-lg hover:shadow-xl transition-shadow duration-300 focus:outline-none"
     >
       {/* 背景封面圖 */}
-      <div className="relative h-[340px] sm:h-[420px] md:h-[500px] w-full">
+      <div className="relative h-[340px] sm:h-[420px] md:h-[500px] lg:h-full lg:min-h-[360px] w-full">
         {post.coverImage ? (
           <Image
             src={post.coverImage}
@@ -87,17 +87,17 @@ function HeroSecondary({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/posts/${post.slug}`}
-      className="group relative block overflow-hidden rounded-2xl bg-slate-900 shadow hover:shadow-lg transition-shadow duration-300 focus:outline-none"
+      className="group relative block lg:flex lg:items-stretch lg:gap-4 overflow-hidden rounded-2xl bg-slate-900 lg:bg-white lg:p-3.5 lg:border lg:border-slate-200/80 dark:lg:bg-slate-900 dark:lg:border-slate-800 shadow hover:shadow-lg transition-shadow duration-300 focus:outline-none"
     >
       {/* 封面圖 */}
-      <div className="relative h-44 sm:h-52 w-full">
+      <div className="relative h-44 sm:h-52 lg:h-auto lg:min-h-[140px] lg:w-44 lg:shrink-0 lg:rounded-xl lg:overflow-hidden w-full">
         {post.coverImage ? (
           <Image
             src={post.coverImage}
             alt={post.title}
             fill
             sizes="(max-width: 768px) 100vw, 460px"
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 brightness-70"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 brightness-70 lg:brightness-100"
             loading="lazy"
           />
         ) : (
@@ -105,11 +105,11 @@ function HeroSecondary({ post }: { post: BlogPost }) {
             <Film className="h-10 w-10 text-slate-600" />
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent lg:hidden" />
       </div>
 
-      {/* 文字 */}
-      <div className="absolute bottom-0 left-0 right-0 p-4">
+      {/* 手機版文字疊層（維持原樣） */}
+      <div className="absolute bottom-0 left-0 right-0 p-4 lg:hidden">
         <div className="flex flex-wrap items-center gap-1.5 mb-2">
           {post.category && (
             <span className="rounded-md bg-amber-500/90 px-2 py-0.5 text-[11px] font-semibold text-white">
@@ -140,6 +140,39 @@ function HeroSecondary({ post }: { post: BlogPost }) {
           {post.title}
         </h3>
       </div>
+
+      {/* 電腦版右側白底文字區 */}
+      <div className="hidden lg:flex lg:flex-1 lg:min-w-0 lg:flex-col lg:justify-between lg:py-0.5">
+        <div>
+          <h3 className="font-sans text-base font-bold leading-snug text-slate-900 dark:text-slate-100 group-hover:text-[#455230] dark:group-hover:text-amber-400 transition-colors line-clamp-2">
+            {post.title}
+          </h3>
+          {post.excerpt && (
+            <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+              {post.excerpt}
+            </p>
+          )}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          {hasRatings && (
+            <div className="inline-flex flex-wrap items-center gap-1.5">
+              {post.watchScore !== undefined && (
+                <span className="inline-flex items-center rounded-md bg-[#455230] px-2 py-0.5 text-[11px] font-semibold text-[#EBEBD8]">
+                  超主觀評分 {post.watchScore}
+                </span>
+              )}
+              {post.recommendScore !== undefined && (
+                <span className="inline-flex items-center rounded-md bg-[#EBEBD8] px-2 py-0.5 text-[11px] font-semibold text-[#455230]">
+                  爆米花指數 {post.recommendScore}/10
+                </span>
+              )}
+            </div>
+          )}
+          <span className="text-[11px] text-slate-400 ml-auto">
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+          </span>
+        </div>
+      </div>
     </Link>
   );
 }
@@ -162,17 +195,21 @@ export default function FeaturedHero({ posts }: { posts: BlogPost[] }) {
         <span className="text-xs text-slate-400">最新 {posts.length > 3 ? 3 : posts.length} 篇</span>
       </div>
 
-      {/* Hero 主卡 */}
-      <HeroMain post={hero} />
-
-      {/* 次要精選（若有第2、3篇則並排） */}
-      {secondaryPosts.length > 0 && (
-        <div className={`mt-4 grid gap-4 ${secondaryPosts.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}`}>
-          {secondaryPosts.map((post) => (
-            <HeroSecondary key={post.id} post={post} />
-          ))}
+      <div className="lg:grid lg:grid-cols-12 lg:gap-5 lg:items-stretch">
+        {/* Hero 主卡 */}
+        <div className="lg:col-span-6">
+          <HeroMain post={hero} />
         </div>
-      )}
+
+        {/* 次要精選（電腦版右側上下排列，手機版維持下方並排） */}
+        {secondaryPosts.length > 0 && (
+          <div className={`mt-4 lg:mt-0 lg:col-span-6 grid gap-4 ${secondaryPosts.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1"}`}>
+            {secondaryPosts.map((post) => (
+              <HeroSecondary key={post.id} post={post} />
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
