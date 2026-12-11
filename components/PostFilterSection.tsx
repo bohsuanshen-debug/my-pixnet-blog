@@ -227,7 +227,7 @@ export default function PostFilterSection(props: PostFilterSectionProps) {
             <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-slate-800 dark:text-slate-200">
               {selectedCategory === "全部" ? "全部文章" : selectedCategory}
             </h2>
-            <span className="text-sm font-medium text-slate-400">
+            <span className="text-sm font-medium text-[#455230] dark:text-slate-300">
               ({filteredPosts.length})
             </span>
           </div>
@@ -280,7 +280,7 @@ export default function PostFilterSection(props: PostFilterSectionProps) {
 
             {openMenu === "category" && (
               <div className="absolute left-0 sm:right-0 sm:left-auto z-30 mt-2 w-40 origin-top rounded-xl border border-slate-200/80 bg-white py-1.5 shadow-lg ring-1 ring-black/5 dark:border-slate-800 dark:bg-slate-900">
-                <div className="px-3 py-1 text-[11px] font-semibold tracking-wider text-slate-400">
+                <div className="px-3 py-1 text-[11px] font-semibold tracking-wider text-slate-500">
                   文章分類
                 </div>
                 {CATEGORY_OPTIONS.map((cat) => (
@@ -330,7 +330,7 @@ export default function PostFilterSection(props: PostFilterSectionProps) {
 
               {openMenu === "year" && (
                 <div className="absolute left-0 sm:right-0 sm:left-auto z-30 mt-2 max-h-64 w-36 overflow-y-auto origin-top rounded-xl border border-slate-200/80 bg-white py-1.5 shadow-lg ring-1 ring-black/5 dark:border-slate-800 dark:bg-slate-900">
-                  <div className="px-3 py-1 text-[11px] font-semibold tracking-wider text-slate-400">
+                  <div className="px-3 py-1 text-[11px] font-semibold tracking-wider text-slate-500">
                     上映年份
                   </div>
                   {releaseYears.map((year) => (
@@ -374,7 +374,7 @@ export default function PostFilterSection(props: PostFilterSectionProps) {
 
             {openMenu === "sort" && (
               <div className="absolute right-0 z-30 mt-2 w-56 origin-top-right rounded-xl border border-slate-200/80 bg-white py-2 shadow-lg ring-1 ring-black/5 dark:border-slate-800 dark:bg-slate-900">
-                <div className="px-3 py-1 text-[11px] font-semibold tracking-wider text-slate-400">
+                <div className="px-3 py-1 text-[11px] font-semibold tracking-wider text-slate-500">
                   發布日期
                 </div>
                 {SORT_OPTIONS.filter((opt) => opt.group === "發布日期").map(
@@ -433,7 +433,7 @@ export default function PostFilterSection(props: PostFilterSectionProps) {
                 setOpenMenu(null);
               }}
               title="重設篩選條件"
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors dark:hover:bg-slate-800 dark:hover:text-slate-300"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-slate-600 hover:bg-slate-100 hover:text-slate-800 transition-colors dark:hover:bg-slate-800 dark:hover:text-slate-300"
             >
               <RotateCcw className="h-3 w-3" />
               <span>重設</span>
@@ -524,7 +524,7 @@ export default function PostFilterSection(props: PostFilterSectionProps) {
                       return (
                         <span
                           key={pageNum}
-                          className="px-1 text-xs text-slate-400 select-none"
+                          className="px-1 text-xs text-slate-500 select-none"
                         >
                           …
                         </span>
