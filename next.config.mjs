@@ -49,6 +49,14 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'www.panavision.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'mickeyvisit.com', // VisionQuest 海報
+      },
+      {
+        protocol: 'https',
+        hostname: 'd23.com', // D23 劇照
+      },
     ],
   },
   async redirects() {
