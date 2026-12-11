@@ -35,7 +35,7 @@ export default function PostCard({ post }: { post: BlogPost }) {
       <div className="flex flex-1 min-w-0 flex-col justify-between">
         <div className="min-w-0">
           {/* 分類與發布日期 */}
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
             {post.category && (
               <span className="inline-flex items-center rounded-md bg-white/45 dark:bg-white/10 px-2.5 py-0.5 font-medium text-[#455230] dark:text-amber-300 border border-white/50 dark:border-white/10">
                 {post.category}
