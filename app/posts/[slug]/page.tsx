@@ -403,7 +403,7 @@ export default async function PostPage({
       .filter((p) => p.id !== post.id)
       .map((p) => ({ slug: p.slug, title: p.title }));
     sidebarRecommendedPosts = getRelatedPosts(post, allPosts, 5);
-    mobileRecommendedPosts = sidebarRecommendedPosts;
+    mobileRecommendedPosts = sidebarRecommendedPosts.slice(0, 3);
   } catch {
     // 延伸閱讀與相關推薦為非核心功能，失敗時靜默略過不影響主內文顯示
   }
@@ -643,7 +643,7 @@ export default async function PostPage({
           {/* 讀者討論區（Giscus） */}
           <CommentSection slug={post.slug} />
 
-          {/* 手機版文章結尾 5 篇相關影評推薦卡片（桌機版隱藏改放右側欄，同樣 5 篇） */}
+          {/* 手機版文章結尾 3 篇相關影評推薦（桌機版隱藏改放右側欄，5 篇） */}
           {mobileRecommendedPosts.length > 0 && (
             <section
               aria-label="相關影評推薦"
