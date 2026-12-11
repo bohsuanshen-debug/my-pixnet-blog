@@ -210,7 +210,7 @@ function pickBestTagRelatedPost(
 
 /**
 - 推薦槽位挑選：
-- 第 1 格：最新相同分類的文章
+- 第 1 格：同分類中 Notion Date 欄位最新的一篇（Date 為空者排最後，不以建立時間代替）
 - 第 2 格：片名連續 3 個字以上相同且共同字數最多的文章；若無則比照標籤重疊機制
 - 第 3～5 格：標籤重疊程度排序（交集相同時日期新優先；不足則由最新文章往下補足）
  */
@@ -222,10 +222,14 @@ function getRelatedPosts(currentPost: BlogPost, allPosts: BlogPost[], limit = 5)
   const pickedIds = new Set<string>();
   const result: BlogPost[] = [];
 
-  // ── 第 1 格：最新相同分類的文章 ──
-  const latestSameCategory = candidates.find(
-    (p) => currentPost.category && p.category === currentPost.category
-  );
+  // ── 第 1 格：同分類中 Notion Date 欄位最新的一篇（Date 為空排最後） ──
+  const latestSameCategory = candidates
+    .filter((p) => currentPost.category && p.category === currentPost.category)
+    .sort(
+      (a, b) =>
+        (new Date(b.notionDate || "").getTime() || 0) -
+        (new Date(a.notionDate || "").getTime() || 0)
+    )[0];
   if (latestSameCategory) {
     result.push(latestSameCategory);
     pickedIds.add(latestSameCategory.id);

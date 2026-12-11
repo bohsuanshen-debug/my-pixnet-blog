@@ -15,6 +15,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   date: string;
+  notionDate?: string; // Notion Date 欄位原值（無 fallback），相關推薦第 1 格排序用
   category: string;
   tags: string[];
   manualRecommendations?: string[];
@@ -176,7 +177,8 @@ function mapNotionPageToPost(page: any): BlogPost {
     props.Title?.title?.[0]?.plain_text ||
     "";
 
-  const date = props.Date?.date?.start || page.created_time || "";
+  const notionDate = props.Date?.date?.start || "";
+  const date = notionDate || page.created_time || "";
   const category = props.Category?.select?.name || "未分類";
   const tags = (props.Tags?.multi_select || []).map((t: any) => t.name);
   const manualRecommendations = parseManualRecommendations(props, tags);
@@ -202,6 +204,7 @@ function mapNotionPageToPost(page: any): BlogPost {
     slug: extractSlug(page),
     title,
     date,
+    notionDate,
     category,
     tags,
     manualRecommendations,
