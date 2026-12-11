@@ -82,7 +82,7 @@ export default function ContactPage() {
             若有正式公關發稿、電影首映票務合作或版權相關問題，歡迎透過電子信箱來信溝通。
           </p>
           <div className="rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/60">
-            <div className="text-xs text-slate-400 mb-1">官方聯絡 Email</div>
+            <div className="text-xs text-slate-600 dark:text-slate-300 mb-1">官方聯絡 Email</div>
             <div className="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100 select-all">
               bohsuanshen@gmail.com
             </div>

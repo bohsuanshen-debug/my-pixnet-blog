@@ -13,10 +13,10 @@ function HeroMain({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/posts/${post.slug}`}
-      className="group relative block w-full lg:h-full overflow-hidden rounded-2xl bg-slate-900 shadow-lg hover:shadow-xl transition-shadow duration-300 focus:outline-none"
+      className="group relative block w-full lg:h-full overflow-hidden rounded-2xl bg-[#EBEBD8] dark:bg-slate-900 shadow-lg hover:shadow-xl transition-shadow duration-300 focus:outline-none"
     >
       {/* 背景封面圖 */}
-      <div className="relative h-[340px] sm:h-[420px] md:h-[500px] lg:h-[540px] w-full lg:bg-slate-950">
+      <div className="relative h-[340px] sm:h-[420px] md:h-[500px] lg:h-[540px] w-full bg-[#EBEBD8] dark:bg-slate-950">
         {post.coverImage ? (
           <Image
             src={post.coverImage}
@@ -24,6 +24,8 @@ function HeroMain({ post }: { post: BlogPost }) {
             fill
             sizes="(max-width: 768px) 100vw, 960px"
             className="object-cover lg:object-contain transition-transform duration-700 ease-out group-hover:scale-105 brightness-75 lg:brightness-90"
+            placeholder="blur"
+            blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNicgaGVpZ2h0PSc5Jz48cmVjdCB3aWR0aD0nMTYnIGhlaWdodD0nOScgZmlsbD0nI0VCRUJEOCcvPjwvc3ZnPg=="
             priority
           />
         ) : (
@@ -87,7 +89,7 @@ function HeroSecondary({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/posts/${post.slug}`}
-      className="group relative block lg:flex lg:flex-1 lg:items-stretch lg:gap-5 overflow-hidden rounded-2xl bg-slate-900 lg:bg-white/25 lg:p-5 lg:border lg:border-white/50 lg:backdrop-blur-2xl lg:hover:bg-white/40 lg:hover:border-white dark:lg:bg-slate-900/25 dark:lg:border-slate-700/40 shadow hover:shadow-lg transition-all duration-300 focus:outline-none"
+      className="group relative block lg:flex lg:flex-1 lg:items-stretch lg:gap-5 overflow-hidden rounded-2xl bg-[#EBEBD8] dark:bg-slate-900 lg:bg-white/25 lg:p-5 lg:border lg:border-white/50 lg:backdrop-blur-2xl lg:hover:bg-white/40 lg:hover:border-white dark:lg:bg-slate-900/25 dark:lg:border-slate-700/40 shadow hover:shadow-lg transition-all duration-300 focus:outline-none"
     >
       {/* 封面圖 */}
       <div className="relative h-44 sm:h-52 lg:h-auto lg:min-h-[210px] lg:w-64 lg:shrink-0 lg:rounded-xl lg:overflow-hidden w-full">

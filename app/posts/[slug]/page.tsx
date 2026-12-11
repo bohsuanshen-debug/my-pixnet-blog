@@ -663,7 +663,7 @@ export default async function PostPage({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {mobileRecommendedPosts.map((item) => {
+                {mobileRecommendedPosts.map((item, idx) => {
                   const cardTitle = extractCardTitle(item.title);
                   return (
                     <Link
@@ -671,6 +671,26 @@ export default async function PostPage({
                       href={`/posts/${item.slug}`}
                       className="group flex items-stretch justify-between gap-3 rounded-xl border border-white/60 bg-white/45 p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/70 hover:shadow-md dark:border-slate-700/50 dark:bg-slate-800/40 dark:hover:border-slate-500 dark:hover:bg-slate-800/70"
                     >
+                      <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded-lg border border-white/70 bg-white/30 dark:border-slate-700/60 dark:bg-slate-900/40">
+                        {item.coverImage ? (
+                          <Image
+                            src={item.coverImage}
+                            alt={`${cardTitle} 海報封面`}
+                            fill
+                            sizes="64px"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center text-slate-400 dark:text-slate-600">
+                            <Film className="h-5 w-5 opacity-50" />
+                          </div>
+                        )}
+                                              <span className="absolute top-1 left-1 flex h-4 w-4 items-center justify-center rounded bg-[#455230]/90 text-[10px] font-bold text-[#EBEBD8] shadow-xs">
+                          {idx + 1}
+                        </span>
+                      </div>
+
                       <div className="flex flex-1 min-w-0 flex-col justify-between">
                         <div className="min-w-0">
                           <span className="inline-block rounded bg-[#455230]/10 px-2 py-0.5 text-[11px] font-semibold text-[#455230] dark:bg-amber-400/15 dark:text-amber-300">
@@ -701,22 +721,6 @@ export default async function PostPage({
                         </div>
                       </div>
 
-                      <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded-lg border border-white/70 bg-white/30 dark:border-slate-700/60 dark:bg-slate-900/40">
-                        {item.coverImage ? (
-                          <Image
-                            src={item.coverImage}
-                            alt={`${cardTitle} 海報封面`}
-                            fill
-                            sizes="64px"
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center text-slate-400 dark:text-slate-600">
-                            <Film className="h-5 w-5 opacity-50" />
-                          </div>
-                        )}
-                      </div>
                     </Link>
                   );
                 })}
@@ -735,7 +739,7 @@ export default async function PostPage({
         >
           {/* 側邊廣告位 1（頂部） */}
           <div className="rounded-2xl border border-white/60 bg-white/35 p-3 shadow-[0_8px_30px_rgb(0,0,0,0.03)] backdrop-blur-2xl dark:border-slate-700/50 dark:bg-slate-900/35">
-            <p className="mb-1.5 text-center text-[10px] font-medium tracking-widest text-slate-400 uppercase select-none">
+            <p className="mb-1.5 text-center text-[10px] font-medium tracking-widest text-slate-600 dark:text-slate-300 uppercase select-none">
               Advertisement
             </p>
             <AdSense slotType="article-top" />
@@ -829,7 +833,7 @@ export default async function PostPage({
 
           {/* 側邊廣告位 2（Sticky 隨捲動停留） */}
           <div className="lg:sticky lg:top-24 rounded-2xl border border-white/60 bg-white/35 p-3 shadow-[0_8px_30px_rgb(0,0,0,0.03)] backdrop-blur-2xl dark:border-slate-700/50 dark:bg-slate-900/35">
-            <p className="mb-1.5 text-center text-[10px] font-medium tracking-widest text-slate-400 uppercase select-none">
+            <p className="mb-1.5 text-center text-[10px] font-medium tracking-widest text-slate-600 dark:text-slate-300 uppercase select-none">
               Advertisement
             </p>
             <AdSense slotType="article-bottom" />
