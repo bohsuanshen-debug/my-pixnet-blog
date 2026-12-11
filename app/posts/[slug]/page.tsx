@@ -707,19 +707,7 @@ export default async function PostPage({
                           </h3>
                         </div>
 
-                        <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] font-semibold">
-                          {item.watchScore !== undefined && (
-                            <span className="rounded bg-[#455230] px-1.5 py-0.5 text-[#EBEBD8] dark:bg-amber-400/20 dark:text-amber-200">
-                              {item.watchScore}分
-                            </span>
-                          )}
-                          {item.recommendScore !== undefined && (
-                            <span className="rounded bg-[#EBEBD8] px-1.5 py-0.5 text-[#455230] dark:bg-emerald-950/60 dark:text-emerald-300">
-                              爆米花 {item.recommendScore}/10
-                            </span>
-                          )}
-                        </div>
-                      </div>
+                                              </div>
 
                     </Link>
                   );
