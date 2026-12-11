@@ -15,6 +15,7 @@ interface NotionRendererProps {
   blocks: NotionBlock[];
   insertInArticleAd?: boolean;
   allPosts?: RelatedPostLink[];
+  postTitle?: string;
 }
 
 interface RenderRichTextProps {
@@ -184,6 +185,24 @@ function isSocialPromoLine(plainText: string): boolean {
   );
 }
 
+/**
+ * 從 Notion 區塊中找出第一個《作品名》標題行，作為內文圖片 Alt 的作品名來源。
+ * 若找不到，Alt 改用「影視戴爾瑞影評內文劇照 N」，不憑空編造圖片內容。
+ */
+function extractWorkTitleFromBlocks(blocks: NotionBlock[]): string {
+  for (const block of blocks) {
+    const richText = (block as any)[block.type]?.rich_text;
+    if (!Array.isArray(richText)) continue;
+    const text = richText
+      .map((r: any) => r?.plain_text || "")
+      .join("")
+      .trim();
+    const match = text.match(/《([^》]+)》/);
+    if (match) return match[1].trim();
+  }
+  return "";
+}
+
 function findMatchedRelatedPost(
   plainText: string,
   allPosts?: RelatedPostLink[]
@@ -260,8 +279,19 @@ function CodeBlock({ block }: { block: any }) {
 /**
  * 全站插圖統一寬度、左右兩邊對齊且置中（高度依圖片比例自然延伸）
  * 移除捲動時較耗重繪的模糊與縮放特效，加快內文劇照渲染速度
+ *
+ * Alt 文字：優先用 Notion 圖片說明（caption），否則用文章作品名＋圖片位置編號，
+ * 例如「《俠盜獵車手 VI》內文劇照 1」；不再全部用同一句通用文字，也不憑空描述圖片內容。
  */
-function ImageBlock({ block }: { block: any }) {
+function ImageBlock({
+  block,
+  postTitle,
+  imageIndex,
+}: {
+  block: any;
+  postTitle?: string;
+  imageIndex?: number;
+}) {
   const image = block.image;
   let src = "";
   if (image?.type === "external") {
@@ -276,12 +306,18 @@ function ImageBlock({ block }: { block: any }) {
 
   if (!src) return null;
 
+  const cleanTitle = (postTitle || "").replace(/[《》]/g, "").trim();
+  const fallbackAlt = cleanTitle
+    ? `《${cleanTitle}》內文劇照${imageIndex ? ` ${imageIndex}` : ""}`
+    : `影視戴爾瑞影評內文劇照${imageIndex ? ` ${imageIndex}` : ""}`;
+  const alt = caption ? (cleanTitle ? `《${cleanTitle}》：${caption}` : caption) : fallbackAlt;
+
   return (
     <figure className="my-6 flex flex-col items-center">
       <div className="mx-auto w-full max-w-[330px] sm:max-w-[370px] overflow-hidden rounded-2xl border border-white/60 bg-white/60 p-1.5 shadow-sm dark:border-white/10 dark:bg-slate-900/60">
         <img
           src={src}
-          alt={caption || "影視戴爾瑞影評插圖"}
+          alt={alt}
           loading="lazy"
           decoding="async"
           className="w-full h-auto rounded-xl object-contain"
@@ -300,10 +336,14 @@ export default function NotionRenderer({
   blocks,
   insertInArticleAd = true,
   allPosts = [],
+  postTitle,
 }: NotionRendererProps) {
   if (!blocks || blocks.length === 0) {
     return <p className="text-slate-500">此文章尚無內文。</p>;
   }
+
+  const workTitle = (postTitle || "").trim() || extractWorkTitleFromBlocks(blocks);
+  let imageIndex = 0;
 
   const targetAdIndex = Math.min(
     Math.max(3, Math.floor(blocks.length * 0.35)),
@@ -491,7 +531,15 @@ export default function NotionRenderer({
       }
 
       case "image": {
-        renderedElements.push(<ImageBlock key={block.id} block={block} />);
+        imageIndex += 1;
+        renderedElements.push(
+          <ImageBlock
+            key={block.id}
+            block={block}
+            postTitle={workTitle}
+            imageIndex={imageIndex}
+          />
+        );
         break;
       }
 
