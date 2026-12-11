@@ -649,7 +649,7 @@ export default async function PostPage({
               aria-label="相關影評推薦"
               className="my-10 block lg:hidden rounded-2xl border border-white/60 bg-white/35 px-4 py-4 sm:px-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-2xl dark:border-slate-700/50 dark:bg-slate-900/35"
             >
-              <div className="mb-1 flex items-center justify-between gap-2">
+              <div className="mb-3 flex items-center justify-between gap-2">
                 <h2 className="inline-flex items-center gap-2 text-base sm:text-lg font-bold text-[#455230] dark:text-amber-300">
                   <Sparkles className="h-4 w-4 shrink-0" />
                   <span>相關影評推薦</span>
@@ -662,22 +662,22 @@ export default async function PostPage({
                 </Link>
               </div>
 
-              <div className="divide-y divide-[#455230]/10 dark:divide-white/10">
+              <div className="grid grid-cols-3 gap-3">
                 {mobileRecommendedPosts.map((item, idx) => {
                   const cardTitle = extractCardTitle(item.title);
                   return (
                     <Link
                       key={item.id}
                       href={`/posts/${item.slug}`}
-                      className="group flex items-center gap-3 py-3 first:pt-2 last:pb-1 transition-colors"
+                      className="group flex min-w-0 flex-col gap-1.5"
                     >
-                      <div className="relative h-[72px] w-12 shrink-0 overflow-hidden rounded-md border border-white/70 bg-[#EBEBD8] dark:border-slate-700/60 dark:bg-slate-900/40">
+                      <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg border border-white/70 bg-[#EBEBD8] dark:border-slate-700/60 dark:bg-slate-900/40">
                         {item.coverImage ? (
                           <Image
                             src={item.coverImage}
                             alt={`${cardTitle} 海報封面`}
                             fill
-                            sizes="48px"
+                            sizes="(max-width: 768px) 33vw, 200px"
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                             loading="lazy"
                           />
@@ -691,30 +691,30 @@ export default async function PostPage({
                         </span>
                       </div>
 
-                      <div className="flex flex-1 min-w-0 flex-col justify-center gap-1">
+                      <div className="flex min-w-0 flex-col gap-0.5">
                         <div className="min-w-0">
-                          <span className="inline-block rounded bg-[#455230]/10 px-2 py-0.5 text-[11px] font-semibold text-[#455230] dark:bg-amber-400/15 dark:text-amber-300">
+                          <span className="inline-block rounded bg-[#455230]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#455230] dark:bg-amber-400/15 dark:text-amber-300">
                             {item.category || "影評"}
                           </span>
                           <time
                             dateTime={item.date}
-                            className="ml-2 text-[11px] font-medium text-slate-600 dark:text-slate-300"
+                            className="mt-0.5 block text-[10px] font-medium text-slate-600 dark:text-slate-300"
                           >
                             {formatDate(item.date)}
                           </time>
-                          <h3 className="mt-1 text-[15px] font-bold leading-snug text-slate-900 group-hover:text-[#455230] dark:text-slate-100 dark:group-hover:text-amber-300 line-clamp-2 transition-colors">
+                          <h3 className="mt-0.5 text-[13px] font-bold leading-snug text-slate-900 group-hover:text-[#455230] dark:text-slate-100 dark:group-hover:text-amber-300 line-clamp-2 transition-colors">
                             {cardTitle}
                           </h3>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[10px] font-semibold">
                           {item.watchScore !== undefined && (
-                            <span className="rounded bg-[#455230] px-2 py-0.5 text-[#EBEBD8] dark:bg-amber-400/20 dark:text-amber-200">
+                            <span className="rounded bg-[#455230] px-1.5 py-0.5 text-[#EBEBD8] dark:bg-amber-400/20 dark:text-amber-200">
                               {item.watchScore}分
                             </span>
                           )}
                           {item.recommendScore !== undefined && (
-                            <span className="rounded bg-[#EBEBD8] px-2 py-0.5 text-[#455230] dark:bg-emerald-950/60 dark:text-emerald-300">
+                            <span className="rounded bg-[#EBEBD8] px-1.5 py-0.5 text-[#455230] dark:bg-emerald-950/60 dark:text-emerald-300">
                               爆米花 {item.recommendScore}/10
                             </span>
                           )}
