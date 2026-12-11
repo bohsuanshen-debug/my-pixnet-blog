@@ -696,12 +696,7 @@ export default async function PostPage({
                           <span className="inline-block rounded bg-[#455230]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#455230] dark:bg-amber-400/15 dark:text-amber-300">
                             {item.category || "影評"}
                           </span>
-                          <time
-                            dateTime={item.date}
-                            className="mt-0.5 block text-[10px] font-medium text-slate-600 dark:text-slate-300"
-                          >
-                            {formatDate(item.date)}
-                          </time>
+
                           <h3 className="mt-0.5 truncate text-[13px] font-bold leading-snug text-slate-900 group-hover:text-[#455230] dark:text-slate-100 dark:group-hover:text-amber-300 transition-colors">
                             {cardTitle}
                           </h3>
