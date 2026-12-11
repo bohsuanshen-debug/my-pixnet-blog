@@ -647,9 +647,9 @@ export default async function PostPage({
           {mobileRecommendedPosts.length > 0 && (
             <section
               aria-label="相關影評推薦"
-              className="my-10 block lg:hidden rounded-2xl border border-white/60 bg-white/35 p-5 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-2xl dark:border-slate-700/50 dark:bg-slate-900/35"
+              className="my-10 block lg:hidden rounded-2xl border border-white/60 bg-white/35 px-4 py-4 sm:px-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-2xl dark:border-slate-700/50 dark:bg-slate-900/35"
             >
-              <div className="mb-4 flex items-center justify-between gap-2">
+              <div className="mb-1 flex items-center justify-between gap-2">
                 <h2 className="inline-flex items-center gap-2 text-base sm:text-lg font-bold text-[#455230] dark:text-amber-300">
                   <Sparkles className="h-4 w-4 shrink-0" />
                   <span>相關影評推薦</span>
@@ -662,22 +662,22 @@ export default async function PostPage({
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="divide-y divide-[#455230]/10 dark:divide-white/10">
                 {mobileRecommendedPosts.map((item, idx) => {
                   const cardTitle = extractCardTitle(item.title);
                   return (
                     <Link
                       key={item.id}
                       href={`/posts/${item.slug}`}
-                      className="group flex items-stretch justify-between gap-3 rounded-xl border border-white/60 bg-white/45 p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/70 hover:shadow-md dark:border-slate-700/50 dark:bg-slate-800/40 dark:hover:border-slate-500 dark:hover:bg-slate-800/70"
+                      className="group flex items-center gap-3 py-3 first:pt-2 last:pb-1 transition-colors"
                     >
-                      <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded-lg border border-white/70 bg-white/30 dark:border-slate-700/60 dark:bg-slate-900/40">
+                      <div className="relative h-[72px] w-12 shrink-0 overflow-hidden rounded-md border border-white/70 bg-[#EBEBD8] dark:border-slate-700/60 dark:bg-slate-900/40">
                         {item.coverImage ? (
                           <Image
                             src={item.coverImage}
                             alt={`${cardTitle} 海報封面`}
                             fill
-                            sizes="64px"
+                            sizes="48px"
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                             loading="lazy"
                           />
@@ -691,7 +691,7 @@ export default async function PostPage({
                         </span>
                       </div>
 
-                      <div className="flex flex-1 min-w-0 flex-col justify-between">
+                      <div className="flex flex-1 min-w-0 flex-col justify-center gap-1">
                         <div className="min-w-0">
                           <span className="inline-block rounded bg-[#455230]/10 px-2 py-0.5 text-[11px] font-semibold text-[#455230] dark:bg-amber-400/15 dark:text-amber-300">
                             {item.category || "影評"}
@@ -702,12 +702,12 @@ export default async function PostPage({
                           >
                             {formatDate(item.date)}
                           </time>
-                          <h3 className="mt-1.5 text-sm font-bold leading-snug text-slate-900 group-hover:text-[#455230] dark:text-slate-100 dark:group-hover:text-amber-300 line-clamp-2 transition-colors">
+                          <h3 className="mt-1 text-[15px] font-bold leading-snug text-slate-900 group-hover:text-[#455230] dark:text-slate-100 dark:group-hover:text-amber-300 line-clamp-2 transition-colors">
                             {cardTitle}
                           </h3>
                         </div>
 
-                        <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
                           {item.watchScore !== undefined && (
                             <span className="rounded bg-[#455230] px-2 py-0.5 text-[#EBEBD8] dark:bg-amber-400/20 dark:text-amber-200">
                               {item.watchScore}分
