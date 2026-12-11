@@ -702,7 +702,7 @@ export default async function PostPage({
                           >
                             {formatDate(item.date)}
                           </time>
-                          <h3 className="mt-0.5 text-[13px] font-bold leading-snug text-slate-900 group-hover:text-[#455230] dark:text-slate-100 dark:group-hover:text-amber-300 line-clamp-2 transition-colors">
+                          <h3 className="mt-0.5 truncate text-[13px] font-bold leading-snug text-slate-900 group-hover:text-[#455230] dark:text-slate-100 dark:group-hover:text-amber-300 transition-colors">
                             {cardTitle}
                           </h3>
                         </div>
