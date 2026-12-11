@@ -45,7 +45,7 @@ function HeroMain({ post }: { post: BlogPost }) {
               {post.category}
             </span>
           )}
-          <span className="inline-flex items-center gap-1 text-xs text-white/70">
+          <span className="inline-flex items-center gap-1 text-xs text-white/90">
             <Calendar className="h-3 w-3" />
             <time dateTime={post.date}>{formatDate(post.date)}</time>
           </span>
@@ -116,7 +116,7 @@ function HeroSecondary({ post }: { post: BlogPost }) {
               {post.category}
             </span>
           )}
-          <span className="inline-flex items-center gap-1 text-[11px] text-white/60">
+          <span className="inline-flex items-center gap-1 text-[11px] text-white/85">
             <Calendar className="h-2.5 w-2.5" />
             <time dateTime={post.date}>{formatDate(post.date)}</time>
           </span>
@@ -136,6 +136,7 @@ function HeroSecondary({ post }: { post: BlogPost }) {
             </div>
           )}
         </div>
+
         <h3 className="font-sans text-sm sm:text-base font-semibold leading-snug text-white group-hover:text-amber-200 transition-colors line-clamp-2">
           {post.title}
         </h3>
@@ -147,12 +148,14 @@ function HeroSecondary({ post }: { post: BlogPost }) {
           <h3 className="font-sans text-lg font-bold leading-snug text-slate-900 dark:text-slate-100 group-hover:text-[#455230] dark:group-hover:text-amber-400 transition-colors">
             {post.title}
           </h3>
+
           {post.excerpt && (
             <p className="mt-2 text-sm text-slate-700 dark:text-slate-300 line-clamp-3 leading-relaxed">
               {post.excerpt}
             </p>
           )}
         </div>
+
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
           {hasRatings && (
             <div className="inline-flex flex-wrap items-center gap-1.5">
@@ -168,7 +171,8 @@ function HeroSecondary({ post }: { post: BlogPost }) {
               )}
             </div>
           )}
-          <span className="text-[11px] text-slate-400 ml-auto">
+
+          <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300 ml-auto">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
           </span>
         </div>
@@ -182,6 +186,7 @@ export default function FeaturedHero({ posts }: { posts: BlogPost[] }) {
   if (posts.length === 0) return null;
 
   const [hero, ...rest] = posts;
+
   const secondaryPosts = rest.slice(0, 2);
 
   return (
@@ -192,7 +197,8 @@ export default function FeaturedHero({ posts }: { posts: BlogPost[] }) {
           <span className="inline-block h-5 w-1 rounded-full bg-amber-500" />
           最新精選
         </h2>
-        <span className="text-xs text-slate-400">最新 {posts.length > 3 ? 3 : posts.length} 篇</span>
+
+        <span className="text-xs font-medium text-[#455230] dark:text-slate-300">最新 {posts.length > 3 ? 3 : posts.length} 篇</span>
       </div>
 
       <div className="lg:grid lg:grid-cols-12 lg:gap-5 lg:items-stretch">
