@@ -144,8 +144,10 @@ function matchesManualTarget(candidate: BlogPost, target: string): boolean {
 }
 
 /**
-- 標籤與關聯挑選邏輯：
-- 相同標記（Tags）越多排越前面 → 手動推薦標記 → 片名 >= 3 字關聯 → 同分類 → 日期由新到舊
+- 標籤重疊挑選邏輯（第 2 格無片名符合時，及第 3～5 格共用）：
+- Tags 交集越多排越前面，交集相同時日期新的優先；
+- 手動推薦／片名關聯／同分類只作日期也相同時的最後 tie-breaker，不改變上述順序；
+- 若沒有任何標籤重疊的文章，回傳 pool 第一篇（呼叫端 pool 已依日期由新到舊排序，即最新文章補足）。
  */
 function pickBestTagRelatedPost(
   currentPost: BlogPost,
@@ -176,11 +178,9 @@ function pickBestTagRelatedPost(
       );
       const sameCategory = currentPost.category && p.category === currentPost.category ? 1 : 0;
       const timeWeight = new Date(p.date).getTime() || 0;
-      const isRelevant = sharedTagsCount > 0 || isManual > 0 || commonTitleLen >= 3;
 
       return {
         post: p,
-        isRelevant,
         sharedTagsCount,
         isManual,
         commonTitleLen,
@@ -188,10 +188,13 @@ function pickBestTagRelatedPost(
         timeWeight,
       };
     })
-    .filter((item) => item.isRelevant)
+    .filter((item) => item.sharedTagsCount > 0)
     .sort((a, b) => {
       if (b.sharedTagsCount !== a.sharedTagsCount) {
         return b.sharedTagsCount - a.sharedTagsCount;
+      }
+      if (b.timeWeight !== a.timeWeight) {
+        return b.timeWeight - a.timeWeight;
       }
       if (b.isManual !== a.isManual) {
         return b.isManual - a.isManual;
@@ -199,10 +202,7 @@ function pickBestTagRelatedPost(
       if (b.commonTitleLen !== a.commonTitleLen) {
         return b.commonTitleLen - a.commonTitleLen;
       }
-      if (b.sameCategory !== a.sameCategory) {
-        return b.sameCategory - a.sameCategory;
-      }
-      return b.timeWeight - a.timeWeight;
+      return b.sameCategory - a.sameCategory;
     });
 
   return scored[0]?.post || pool[0];
@@ -212,7 +212,7 @@ function pickBestTagRelatedPost(
 - 推薦槽位挑選：
 - 第 1 格：最新相同分類的文章
 - 第 2 格：片名連續 3 個字以上相同且共同字數最多的文章；若無則比照標籤重疊機制
-- 第 3 格起：相同標記（Tags）越多的文章（不足則補最新文章）
+- 第 3～5 格：標籤重疊程度排序（交集相同時日期新優先；不足則由最新文章往下補足）
  */
 function getRelatedPosts(currentPost: BlogPost, allPosts: BlogPost[], limit = 5): BlogPost[] {
   const candidates = allPosts
@@ -399,7 +399,7 @@ export default async function PostPage({
       .filter((p) => p.id !== post.id)
       .map((p) => ({ slug: p.slug, title: p.title }));
     sidebarRecommendedPosts = getRelatedPosts(post, allPosts, 5);
-    mobileRecommendedPosts = sidebarRecommendedPosts.slice(0, 3);
+    mobileRecommendedPosts = sidebarRecommendedPosts;
   } catch {
     // 延伸閱讀與相關推薦為非核心功能，失敗時靜默略過不影響主內文顯示
   }
@@ -639,7 +639,7 @@ export default async function PostPage({
           {/* 讀者討論區（Giscus） */}
           <CommentSection slug={post.slug} />
 
-          {/* 手機版維持原本底部 3 篇相關影評推薦卡片（桌機版隱藏改放右側欄） */}
+          {/* 手機版文章結尾 5 篇相關影評推薦卡片（桌機版隱藏改放右側欄，同樣 5 篇） */}
           {mobileRecommendedPosts.length > 0 && (
             <section
               aria-label="相關影評推薦"
@@ -672,6 +672,12 @@ export default async function PostPage({
                           <span className="inline-block rounded bg-[#455230]/10 px-2 py-0.5 text-[11px] font-semibold text-[#455230] dark:bg-amber-400/15 dark:text-amber-300">
                             {item.category || "影評"}
                           </span>
+                          <time
+                            dateTime={item.date}
+                            className="ml-2 text-[11px] font-medium text-slate-600 dark:text-slate-300"
+                          >
+                            {formatDate(item.date)}
+                          </time>
                           <h3 className="mt-1.5 text-sm font-bold leading-snug text-slate-900 group-hover:text-[#455230] dark:text-slate-100 dark:group-hover:text-amber-300 line-clamp-2 transition-colors">
                             {cardTitle}
                           </h3>
@@ -786,6 +792,12 @@ export default async function PostPage({
                           <span className="inline-block rounded bg-[#455230]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#455230] dark:bg-amber-400/15 dark:text-amber-300">
                             {item.category || "影評"}
                           </span>
+                          <time
+                            dateTime={item.date}
+                            className="ml-1.5 text-[10px] font-medium text-slate-600 dark:text-slate-300"
+                          >
+                            {formatDate(item.date)}
+                          </time>
                           <h3 className="mt-1 text-xs sm:text-sm font-bold leading-snug text-slate-900 group-hover:text-[#455230] dark:text-slate-100 dark:group-hover:text-amber-300 line-clamp-2 transition-colors">
                             {cardTitle}
                           </h3>
