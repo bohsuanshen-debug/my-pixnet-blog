@@ -69,6 +69,14 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'thewaltdisneycompany.com', // Disney 官方新聞稿海報
       },
+      {
+        protocol: 'https',
+        hostname: 'static1.srcdn.com', // Screen Rant 媒體劇照（無浮水印）
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.fwweekly.com', // Fort Worth Weekly 媒體劇照（無浮水印）
+      },
     ],
   },
   async redirects() {
