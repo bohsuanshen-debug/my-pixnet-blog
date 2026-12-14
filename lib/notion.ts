@@ -16,6 +16,7 @@ export interface BlogPost {
   title: string;
   date: string;
   notionDate?: string; // Notion Date 欄位原值（無 fallback），相關推薦第 1 格排序用
+  lastEditedTime?: string; // Notion 頁面 last_edited_time，sitemap lastmod 用
   category: string;
   tags: string[];
   manualRecommendations?: string[];
@@ -205,6 +206,7 @@ function mapNotionPageToPost(page: any): BlogPost {
     title,
     date,
     notionDate,
+    lastEditedTime: page.last_edited_time || undefined,
     category,
     tags,
     manualRecommendations,

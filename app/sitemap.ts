@@ -12,12 +12,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl().replace(/\/+$/, "");
   const posts = await getAllPosts();
 
+  // lastmod 用 Notion last_edited_time（實際內容更新時間），取不到才 fallback 文章 Date
+  const postLastModified = (post: (typeof posts)[number]): Date =>
+    toValidDate(post.lastEditedTime, toValidDate(post.date, new Date()));
+
   const latestPostDate =
-    posts.length > 0 ? toValidDate(posts[0].date, new Date()) : new Date();
+    posts.length > 0
+      ? new Date(
+          Math.max(...posts.map((post) => postLastModified(post).getTime()))
+        )
+      : new Date();
 
   const postsEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${siteUrl}/posts/${post.slug}`,
-    lastModified: toValidDate(post.date, latestPostDate),
+    lastModified: postLastModified(post),
     changeFrequency: "weekly",
     priority: 0.8,
   }));
