@@ -23,10 +23,10 @@ function extractCardTitle(title: string): string {
 
 /**
 - 打造專屬社群分享標題格式：
-- 移除「影視戴爾瑞」與「超主觀評分」，保留《片名》+ 自訂副標題，爆米花指數接在最後
-- 例如：《異星入境》打破你的既定印象?! (爆米花指數 8.5/10)
+- 移除「影視戴爾瑞」與「超主觀評分」，只保留《片名》+ 自訂副標題（連結預覽不放爆米花指數）
+- 例如：《異星入境》打破你的既定印象?!
  */
-function formatSocialShareTitle(title: string, recommendScore?: number): string {
+function formatSocialShareTitle(title: string): string {
   const quoteMatch = title.match(/《([^》]+)》(.*)$/);
   let main = title;
   let sub = "";
@@ -39,8 +39,7 @@ function formatSocialShareTitle(title: string, recommendScore?: number): string 
     main = parts[parts.length - 1].trim();
   }
 
-  const base = sub ? `《${main}》${sub}` : (main.startsWith("《") ? main : `《${main}》`);
-  return typeof recommendScore === "number" ? `${base} (爆米花指數 ${recommendScore}/10)` : base;
+  return sub ? `《${main}》${sub}` : (main.startsWith("《") ? main : `《${main}》`);
 }
 
 /**
@@ -345,7 +344,7 @@ export async function generateMetadata({
       }
     }
 
-    const socialShareTitle = formatSocialShareTitle(post.title, post.recommendScore);
+    const socialShareTitle = formatSocialShareTitle(post.title);
 
     return {
       title: post.title,
