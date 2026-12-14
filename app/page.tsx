@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/notion";
 import { getSiteUrl } from "@/lib/utils";
@@ -90,15 +90,7 @@ export default async function HomePage() {
             <FeaturedHero posts={posts.slice(0, 3)} />
 
             {/* ② 全部文章（支援 Header 分類導流、即時搜尋、年份與評分排序） */}
-            <Suspense
-              fallback={
-                <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">
-                  載入文章列表中...
-                </div>
-              }
-            >
-              <PostFilterSection posts={posts} />
-            </Suspense>
+            <PostFilterSection posts={posts} />
 
             {/* ③ 首頁底部推薦與分享模組 */}
             <HomeShareSection />

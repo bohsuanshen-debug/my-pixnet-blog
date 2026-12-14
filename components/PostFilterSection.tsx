@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
 import PostCard from "@/components/PostCard";
 import AdSense from "@/components/AdSense";
 import { BlogPost } from "@/lib/notion";
@@ -91,7 +90,6 @@ function compareNullableScore(
 
 export default function PostFilterSection(props: PostFilterSectionProps) {
   const posts = props.posts;
-  const searchParams = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState<string>("全部");
   const [selectedYear, setSelectedYear] = useState<string>("全部");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -104,12 +102,25 @@ export default function PostFilterSection(props: PostFilterSectionProps) {
 
   const controlsRef = useRef<HTMLDivElement>(null);
 
+  // 不用 useSearchParams，避免整個文章列表被 Suspense 擋在伺服器 HTML 之外（AdSense/SEO 爬蟲看不到內容）
   useEffect(() => {
-    const paramCat = searchParams.get("category");
-    setSelectedCategory(
-      paramCat && CATEGORY_OPTIONS.includes(paramCat) ? paramCat : "全部"
-    );
-  }, [searchParams]);
+    const applyCategory = (cat: string | null) => {
+      setSelectedCategory(
+        cat && CATEGORY_OPTIONS.includes(cat) ? cat : "全部"
+      );
+    };
+    const readFromUrl = () =>
+      applyCategory(new URLSearchParams(window.location.search).get("category"));
+    const onCategoryChange = (e: Event) =>
+      applyCategory((e as CustomEvent<string>).detail);
+    readFromUrl();
+    window.addEventListener("popstate", readFromUrl);
+    window.addEventListener("bh-category-change", onCategoryChange);
+    return () => {
+      window.removeEventListener("popstate", readFromUrl);
+      window.removeEventListener("bh-category-change", onCategoryChange);
+    };
+  }, []);
 
   useEffect(() => {
     setCurrentPage(1);

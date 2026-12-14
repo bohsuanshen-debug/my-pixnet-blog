@@ -63,6 +63,9 @@ export default function Header() {
           ? "/#all-posts"
           : `/?category=${encodeURIComponent(item.category)}#all-posts`;
       router.push(targetUrl, { scroll: false });
+      window.dispatchEvent(
+        new CustomEvent("bh-category-change", { detail: item.category })
+      );
       const el = document.getElementById("all-posts");
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -101,7 +104,6 @@ export default function Header() {
                 {item.label}
               </Link>
             ))}
-            {/* AdSense 審查期間暫時隱藏人生十大
             <Link
               href="/top10"
               className="inline-flex items-center gap-1 text-[#455230] font-bold dark:text-amber-300 hover:opacity-80 transition-opacity"
@@ -109,7 +111,6 @@ export default function Header() {
               <Sparkles className="h-3.5 w-3.5" />
               <span>人生十大</span>
             </Link>
-            */}
           </div>
 
           <Link
@@ -139,7 +140,6 @@ export default function Header() {
                 <div className="px-3 py-1 text-[11px] font-semibold tracking-wider text-slate-600 dark:text-slate-300">
                   文章分類
                 </div>
-                {/* AdSense 審查期間暫時隱藏人生十大
                 <Link
                   href="/top10"
                   onClick={() => setMenuOpen(false)}
@@ -148,7 +148,6 @@ export default function Header() {
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>沈伯的人生十大</span>
                 </Link>
-                */}
                 {CATEGORY_NAV_ITEMS.map((item) => (
                   <Link
                     key={item.category}
