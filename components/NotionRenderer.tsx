@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { NotionBlock, NotionRichText } from "@/lib/notion";
 import AdSense from "./AdSense";
 import { Check, Copy, ArrowUpRight } from "lucide-react";
@@ -312,16 +313,54 @@ function ImageBlock({
     : `影視戴爾瑞影評內文劇照${imageIndex ? ` ${imageIndex}` : ""}`;
   const alt = caption ? (cleanTitle ? `《${cleanTitle}》：${caption}` : caption) : fallbackAlt;
 
+  const isFirst = imageIndex === 1;
+  // 與 next.config.mjs images.remotePatterns 同步；未在白名單的網域 fallback 原生 img，避免 next/image 直接報錯
+  const OPTIMIZABLE_HOSTS = [
+    "i.ibb.co",
+    "prod-files-secure.s3.us-west-2.amazonaws.com",
+    "s3.us-west-2.amazonaws.com",
+    "images.unsplash.com",
+    "res.cloudinary.com",
+    "i.imgur.com",
+    "pic.pimg.tw",
+    "upload.wikimedia.org",
+    "i.ytimg.com",
+    "www.panavision.com",
+    "mickeyvisit.com",
+    "d23.com",
+    "tvseriesfinale.com",
+  ];
+  let canOptimize = src.startsWith("/");
+  try {
+    const host = new URL(src).hostname;
+    canOptimize =
+      OPTIMIZABLE_HOSTS.includes(host) || host.endsWith(".pixnet.net");
+  } catch {}
+
   return (
     <figure className="my-6 flex flex-col items-center">
       <div className="mx-auto w-full max-w-[330px] sm:max-w-[370px] overflow-hidden rounded-2xl border border-white/60 bg-white/60 p-1.5 shadow-sm dark:border-white/10 dark:bg-slate-900/60">
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-          className="w-full h-auto rounded-xl object-contain"
-        />
+        {canOptimize ? (
+          <Image
+            src={src}
+            alt={alt}
+            width={740}
+            height={555}
+            sizes="(max-width: 640px) 330px, 370px"
+            loading={isFirst ? "eager" : "lazy"}
+            fetchPriority={isFirst ? "high" : undefined}
+            className="w-full h-auto min-h-[180px] rounded-xl object-contain bg-slate-100 dark:bg-slate-800"
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            alt={alt}
+            loading={isFirst ? "eager" : "lazy"}
+            decoding="async"
+            className="w-full h-auto min-h-[180px] rounded-xl object-contain bg-slate-100 dark:bg-slate-800"
+          />
+        )}
       </div>
       {caption && (
         <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
