@@ -329,6 +329,10 @@ function ImageBlock({
     "mickeyvisit.com",
     "d23.com",
     "tvseriesfinale.com",
+    "www.slashfilm.com",
+    "thewaltdisneycompany.com",
+    "static1.srcdn.com",
+    "www.fwweekly.com",
   ];
   let canOptimize = src.startsWith("/");
   try {
@@ -339,17 +343,21 @@ function ImageBlock({
 
   return (
     <figure className="my-6 flex flex-col items-center">
-      <div className="mx-auto w-full max-w-[330px] sm:max-w-[370px] overflow-hidden rounded-2xl border border-white/60 bg-white/60 p-1.5 shadow-sm dark:border-white/10 dark:bg-slate-900/60">
+      <div
+        className={`mx-auto w-full overflow-hidden rounded-2xl ${
+          isFirst ? "max-w-[330px] sm:max-w-[460px]" : "max-w-[330px] sm:max-w-[640px]"
+        }`}
+      >
         {canOptimize ? (
           <Image
             src={src}
             alt={alt}
-            width={740}
-            height={555}
-            sizes="(max-width: 640px) 330px, 370px"
+            width={1280}
+            height={960}
+            sizes={isFirst ? "(max-width: 640px) 330px, 460px" : "(max-width: 640px) 330px, 640px"}
             loading={isFirst ? "eager" : "lazy"}
             fetchPriority={isFirst ? "high" : undefined}
-            className="w-full h-auto min-h-[180px] rounded-xl object-contain bg-slate-100 dark:bg-slate-800"
+            className="w-full h-auto rounded-2xl"
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
@@ -358,7 +366,7 @@ function ImageBlock({
             alt={alt}
             loading={isFirst ? "eager" : "lazy"}
             decoding="async"
-            className="w-full h-auto min-h-[180px] rounded-xl object-contain bg-slate-100 dark:bg-slate-800"
+            className="w-full h-auto rounded-2xl"
           />
         )}
       </div>
