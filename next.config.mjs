@@ -77,6 +77,18 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'www.fwweekly.com', // Fort Worth Weekly 媒體劇照（無浮水印）
       },
+      {
+        protocol: 'https',
+        hostname: 'www.fanbolt.com', // Warner Bros. 官方劇照（媒體稿件，無浮水印）
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.wearemoviegeeks.com', // Open Road Films 官方劇照（媒體稿件，無浮水印）
+      },
+      {
+        protocol: 'https',
+        hostname: 'wp-shoot.s3.amazonaws.com', // Open Road Films 官方劇照（媒體稿件，無浮水印）
+      },
     ],
   },
   async redirects() {
