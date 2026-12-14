@@ -57,6 +57,10 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'd23.com', // D23 劇照
       },
+      {
+        protocol: 'https',
+        hostname: 'tvseriesfinale.com', // Netflix 官方劇照（媒體新聞稿）
+      },
     ],
   },
   async redirects() {
