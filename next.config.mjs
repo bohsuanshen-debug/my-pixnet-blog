@@ -61,6 +61,14 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'tvseriesfinale.com', // Netflix 官方劇照（媒體新聞稿）
       },
+      {
+        protocol: 'https',
+        hostname: 'www.slashfilm.com', // Marvel 官方海報/劇照（媒體稿件）
+      },
+      {
+        protocol: 'https',
+        hostname: 'thewaltdisneycompany.com', // Disney 官方新聞稿海報
+      },
     ],
   },
   async redirects() {
