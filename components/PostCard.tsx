@@ -65,14 +65,14 @@ export default function PostCard({ post }: { post: BlogPost }) {
 
         {/* 放大的雙指標：超主觀評分僅顯示數字，與右側封面照底部貼齊 */}
         {hasRatings && (
-          <div className="mt-3 flex flex-wrap items-center gap-2">
+          <div className="mt-auto flex flex-nowrap items-center gap-1.5 pt-3 sm:gap-2">
             {post.watchScore !== undefined && (
-              <span className="inline-flex items-center rounded-lg border border-[#455230]/25 bg-[#455230] px-3 py-1 text-xs sm:text-[13px] font-semibold text-[#EBEBD8] shadow-xs dark:border-amber-400/30 dark:bg-amber-400/15 dark:text-amber-200">
+              <span className="inline-flex items-center whitespace-nowrap rounded-lg border border-[#455230]/25 bg-[#455230] px-2 py-1 text-[11px] sm:px-3 sm:text-[13px] font-semibold text-[#EBEBD8] shadow-xs dark:border-amber-400/30 dark:bg-amber-400/15 dark:text-amber-200">
                 超主觀評分 {post.watchScore}
               </span>
             )}
             {post.recommendScore !== undefined && (
-              <span className="inline-flex items-center rounded-lg border border-[#637545]/35 bg-[#EBEBD8]/85 px-3 py-1 text-xs sm:text-[13px] font-semibold text-[#455230] shadow-xs dark:border-emerald-400/30 dark:bg-emerald-950/50 dark:text-emerald-300">
+              <span className="inline-flex items-center whitespace-nowrap rounded-lg border border-[#637545]/35 bg-[#EBEBD8]/85 px-2 py-1 text-[11px] sm:px-3 sm:text-[13px] font-semibold text-[#455230] shadow-xs dark:border-emerald-400/30 dark:bg-emerald-950/50 dark:text-emerald-300">
                 爆米花指數 {post.recommendScore}/10
               </span>
             )}
