@@ -2,8 +2,11 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    formats: ['image/avif', 'image/webp'],
-    minimumCacheTTL: 60 * 60 * 24 * 7, // 快取 7 天，避免 Notion S3 連結頻繁失效
+    // 2026-12-21: Vercel Hobby 圖片轉換額度已用完（5,000/5,000），
+    // 暫時停用最佳化讓新圖直接載原圖，避免 402 破圖；額度重置後移除此行。
+    unoptimized: true,
+    formats: ['image/webp'],
+    minimumCacheTTL: 60 * 60 * 24 * 31,
     remotePatterns: [
       {
         protocol: 'https',
