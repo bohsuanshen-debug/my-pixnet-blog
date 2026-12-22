@@ -89,6 +89,10 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'wp-shoot.s3.amazonaws.com', // Open Road Films 官方劇照（媒體稿件，無浮水印）
       },
+      {
+        protocol: 'https',
+        hostname: 'lumiere-a.akamaihd.net', // Disney 官方海報/劇照
+      },
     ],
   },
   async redirects() {
