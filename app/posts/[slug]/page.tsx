@@ -361,13 +361,22 @@ export async function generateMetadata({
         publishedTime: post.date,
         authors: ["戴爾瑞"],
         tags: post.tags,
-        images: post.coverImage ? [{ url: post.coverImage, alt: `${pureWorkTitle} 海報封面` }] : [],
+        // 指向 opengraph-image 動態路由產生的 1200×630 圖；
+        // 直接用封面原圖時，部分封面太小會被 Meta 爬蟲 fallback 成站台預設圖
+        images: [
+          {
+            url: `${postUrl}/opengraph-image`,
+            width: 1200,
+            height: 630,
+            alt: `${pureWorkTitle} 海報封面`,
+          },
+        ],
       },
       twitter: {
         card: "summary_large_image",
         title: socialShareTitle,
         description: dynamicDescription,
-        images: post.coverImage ? [post.coverImage] : [],
+        images: [`${postUrl}/opengraph-image`],
       },
     };
   } catch {
