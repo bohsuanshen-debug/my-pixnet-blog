@@ -209,8 +209,8 @@ function HeroSecondary({ post }: { post: BlogPost }) {
               titleSizeClasses={[
                 "text-2xl",
                 "text-[22px]",
-                "text-[20px]",
                 "text-lg",
+                "text-base",
               ]}
               subtitleClassName="mt-1 text-base font-semibold"
             />
