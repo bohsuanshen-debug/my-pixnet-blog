@@ -5,43 +5,37 @@ import { BlogPost } from "@/lib/notion";
 import { formatDate } from "@/lib/utils";
 import { Calendar, ArrowRight, Film } from "lucide-react";
 
-// ─── 標題拆行：前綴小字行＋片名限一行（放大）＋副標行 ──────────────────────
-// 第一行「影評｜分類」前綴小字（muted），第二行《片名》放大限一行，
-// 第三行副標。片名行 nowrap 不換行，字體依片名長度分級縮放保底，
-// 不截字、不溢出。
+// ─── 標題拆行：前綴＋片名同行等大限一行＋副標行 ────────────────────────────
+// 第一行「影評｜分類｜《片名》」整行同字級、同字重、同顏色，nowrap 限一行，
+// 字體依整行長度分級縮放保底，不截字、不溢出；第二行副標。
 // titleSizeClasses 依序為 [短, 中, 長, 特長] 四級字體 class。
 // 沒有《...》或格式不同時原樣顯示，不拆行。
 function SplitTitle({
   title,
   titleSizeClasses,
   subtitleClassName,
-  prefixClassName,
 }: {
   title: string;
   titleSizeClasses: [string, string, string, string];
   subtitleClassName: string;
-  prefixClassName: string;
 }) {
   const match = title.match(/《[^》]*》/);
   if (!match || match.index === undefined) return <>{title}</>;
-  const prefix = title.slice(0, match.index).trim().replace(/｜$/, "").trim();
   const head = match[0];
+  const line = title.slice(0, match.index + head.length).trim();
   const subtitle = title.slice(match.index + head.length).trim();
-  const len = head.length;
+  const len = line.length;
   const sizeClass =
-    len <= 12
+    len <= 14
       ? titleSizeClasses[0]
-      : len <= 16
+      : len <= 18
         ? titleSizeClasses[1]
-        : len <= 20
+        : len <= 22
           ? titleSizeClasses[2]
           : titleSizeClasses[3];
   return (
     <>
-      {prefix && (
-        <span className={`block ${prefixClassName}`}>{prefix}</span>
-      )}
-      <span className={`block whitespace-nowrap ${sizeClass}`}>{head}</span>
+      <span className={`block whitespace-nowrap ${sizeClass}`}>{line}</span>
       {subtitle && (
         <span className={`block ${subtitleClassName}`}>{subtitle}</span>
       )}
@@ -121,13 +115,12 @@ function HeroMain({ post }: { post: BlogPost }) {
           <SplitTitle
             title={post.title}
             titleSizeClasses={[
-              "text-[1.18em]",
-              "text-[1.02em]",
-              "text-[0.9em]",
-              "text-[0.78em]",
+              "text-[1.1em]",
+              "text-[0.95em]",
+              "text-[0.82em]",
+              "text-[0.7em]",
             ]}
             subtitleClassName="mt-1 text-[0.82em] font-semibold"
-            prefixClassName="mb-0.5 text-xs sm:text-sm font-medium text-white/70"
           />
         </h2>
       </div>
@@ -203,7 +196,6 @@ function HeroSecondary({ post }: { post: BlogPost }) {
               "text-[13px] sm:text-[15px] font-bold",
             ]}
             subtitleClassName="mt-0.5 text-[0.92em]"
-            prefixClassName="mb-0.5 text-[11px] font-medium text-white/70"
           />
         </h3>
       </div>
@@ -216,12 +208,11 @@ function HeroSecondary({ post }: { post: BlogPost }) {
               title={post.title}
               titleSizeClasses={[
                 "text-2xl",
-                "text-[21px]",
+                "text-[22px]",
+                "text-[20px]",
                 "text-lg",
-                "text-base",
               ]}
               subtitleClassName="mt-1 text-base font-semibold"
-              prefixClassName="mb-0.5 text-xs font-medium text-slate-500 dark:text-slate-400"
             />
           </h3>
 
