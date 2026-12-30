@@ -5,6 +5,28 @@ import { BlogPost } from "@/lib/notion";
 import { formatDate } from "@/lib/utils";
 import { Calendar, ArrowRight, Film } from "lucide-react";
 
+// ─── 標題拆行：片名行（稍放大）＋副標行 ────────────────────────────────────
+// 以第一個《...》的結束處為界；沒有副標或格式不同時原樣顯示，不拆行。
+function SplitTitle({
+  title,
+  titleClassName,
+  subtitleClassName,
+}: {
+  title: string;
+  titleClassName: string;
+  subtitleClassName: string;
+}) {
+  const match = title.match(/^(.*?《[^》]*》)\s*(\S.*)$/s);
+  if (!match) return <>{title}</>;
+  const [, head, subtitle] = match;
+  return (
+    <>
+      <span className={`block ${titleClassName}`}>{head}</span>
+      <span className={`block ${subtitleClassName}`}>{subtitle}</span>
+    </>
+  );
+}
+
 // ─── 主 Hero 卡（最新一篇，全寬大圖）────────────────────────────────────────
 function HeroMain({ post }: { post: BlogPost }) {
   const hasRatings =
@@ -73,8 +95,12 @@ function HeroMain({ post }: { post: BlogPost }) {
         </div>
 
         {/* 標題 */}
-        <h2 className="font-serif text-xl sm:text-2xl md:text-3xl lg:text-2xl font-bold leading-snug text-white group-hover:text-amber-100 transition-colors line-clamp-2 lg:line-clamp-none">
-          {post.title}
+        <h2 className="font-serif text-xl sm:text-2xl md:text-3xl lg:text-2xl font-bold leading-snug text-white group-hover:text-amber-100 transition-colors line-clamp-3 lg:line-clamp-none">
+          <SplitTitle
+            title={post.title}
+            titleClassName="text-[1.08em]"
+            subtitleClassName="mt-1 text-[0.82em] font-semibold"
+          />
         </h2>
       </div>
     </Link>
@@ -139,8 +165,12 @@ function HeroSecondary({ post }: { post: BlogPost }) {
           )}
         </div>
 
-        <h3 className="font-sans text-sm sm:text-base font-semibold leading-snug text-white group-hover:text-amber-200 transition-colors line-clamp-2">
-          {post.title}
+        <h3 className="font-sans text-sm sm:text-base font-semibold leading-snug text-white group-hover:text-amber-200 transition-colors line-clamp-3">
+          <SplitTitle
+            title={post.title}
+            titleClassName="text-[1.12em] font-bold"
+            subtitleClassName="mt-0.5 text-[0.92em]"
+          />
         </h3>
       </div>
 
@@ -148,7 +178,11 @@ function HeroSecondary({ post }: { post: BlogPost }) {
       <div className="hidden lg:flex lg:flex-1 lg:min-w-0 lg:flex-col lg:justify-between lg:py-1">
         <div>
           <h3 className="font-sans text-lg font-bold leading-snug text-slate-900 dark:text-slate-100 group-hover:text-[#455230] dark:group-hover:text-amber-400 transition-colors">
-            {post.title}
+            <SplitTitle
+              title={post.title}
+              titleClassName="text-xl"
+              subtitleClassName="mt-1 text-base font-semibold"
+            />
           </h3>
 
           {post.excerpt && (
