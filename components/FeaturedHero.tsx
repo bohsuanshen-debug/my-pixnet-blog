@@ -16,7 +16,7 @@ function SplitTitle({
   titleClassName: string;
   subtitleClassName: string;
 }) {
-  const match = title.match(/^(.*?《[^》]*》)\s*(\S.*)$/s);
+  const match = title.match(/^(.*?《[^》]*》)\s*(\S[\s\S]*)$/);
   if (!match) return <>{title}</>;
   const [, head, subtitle] = match;
   return (
