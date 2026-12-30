@@ -116,7 +116,7 @@ function HeroMain({ post }: { post: BlogPost }) {
             title={post.title}
             titleSizeClasses={[
               "text-[1.1em]",
-              "text-[0.95em]",
+              "text-[0.9em]",
               "text-[0.82em]",
               "text-[0.7em]",
             ]}
