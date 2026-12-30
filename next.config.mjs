@@ -107,6 +107,17 @@ const nextConfig = {
         permanent: true,
       },
       {
+        // 2026-12-30: 同上，舊痞客邦數字 slug 死連結（GSC 已發現清單，實測 404）
+        source: '/posts/12226295328',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/posts/12226292313',
+        destination: '/',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.bhmoviediary.com' }],
         destination: 'https://bhmoviediary.com/:path*',
