@@ -5,22 +5,26 @@ import { BlogPost } from "@/lib/notion";
 import { formatDate } from "@/lib/utils";
 import { Calendar, ArrowRight, Film } from "lucide-react";
 
-// ─── 標題拆行：片名限一行（放大）＋副標行 ──────────────────────────────────
-// 精選卡拿掉「影評｜分類｜」前綴，只顯示《片名》＋副標；
-// 片名行 nowrap 不換行，字體依片名長度分級縮放保底，不截字、不溢出。
+// ─── 標題拆行：前綴小字行＋片名限一行（放大）＋副標行 ──────────────────────
+// 第一行「影評｜分類」前綴小字（muted），第二行《片名》放大限一行，
+// 第三行副標。片名行 nowrap 不換行，字體依片名長度分級縮放保底，
+// 不截字、不溢出。
 // titleSizeClasses 依序為 [短, 中, 長, 特長] 四級字體 class。
 // 沒有《...》或格式不同時原樣顯示，不拆行。
 function SplitTitle({
   title,
   titleSizeClasses,
   subtitleClassName,
+  prefixClassName,
 }: {
   title: string;
   titleSizeClasses: [string, string, string, string];
   subtitleClassName: string;
+  prefixClassName: string;
 }) {
   const match = title.match(/《[^》]*》/);
   if (!match || match.index === undefined) return <>{title}</>;
+  const prefix = title.slice(0, match.index).trim().replace(/｜$/, "").trim();
   const head = match[0];
   const subtitle = title.slice(match.index + head.length).trim();
   const len = head.length;
@@ -34,6 +38,9 @@ function SplitTitle({
           : titleSizeClasses[3];
   return (
     <>
+      {prefix && (
+        <span className={`block ${prefixClassName}`}>{prefix}</span>
+      )}
       <span className={`block whitespace-nowrap ${sizeClass}`}>{head}</span>
       {subtitle && (
         <span className={`block ${subtitleClassName}`}>{subtitle}</span>
@@ -110,7 +117,7 @@ function HeroMain({ post }: { post: BlogPost }) {
         </div>
 
         {/* 標題 */}
-        <h2 className="font-serif text-xl sm:text-2xl md:text-3xl lg:text-2xl font-bold leading-snug text-white group-hover:text-amber-100 transition-colors line-clamp-3 lg:line-clamp-none">
+        <h2 className="font-serif text-xl sm:text-2xl md:text-3xl lg:text-2xl font-bold leading-snug text-white group-hover:text-amber-100 transition-colors line-clamp-4 lg:line-clamp-none">
           <SplitTitle
             title={post.title}
             titleSizeClasses={[
@@ -120,6 +127,7 @@ function HeroMain({ post }: { post: BlogPost }) {
               "text-[0.78em]",
             ]}
             subtitleClassName="mt-1 text-[0.82em] font-semibold"
+            prefixClassName="mb-0.5 text-xs sm:text-sm font-medium text-white/70"
           />
         </h2>
       </div>
@@ -185,7 +193,7 @@ function HeroSecondary({ post }: { post: BlogPost }) {
           )}
         </div>
 
-        <h3 className="font-sans text-sm sm:text-base font-semibold leading-snug text-white group-hover:text-amber-200 transition-colors line-clamp-3">
+        <h3 className="font-sans text-sm sm:text-base font-semibold leading-snug text-white group-hover:text-amber-200 transition-colors line-clamp-4">
           <SplitTitle
             title={post.title}
             titleSizeClasses={[
@@ -195,6 +203,7 @@ function HeroSecondary({ post }: { post: BlogPost }) {
               "text-[13px] sm:text-[15px] font-bold",
             ]}
             subtitleClassName="mt-0.5 text-[0.92em]"
+            prefixClassName="mb-0.5 text-[11px] font-medium text-white/70"
           />
         </h3>
       </div>
@@ -212,6 +221,7 @@ function HeroSecondary({ post }: { post: BlogPost }) {
                 "text-base",
               ]}
               subtitleClassName="mt-1 text-base font-semibold"
+              prefixClassName="mb-0.5 text-xs font-medium text-slate-500 dark:text-slate-400"
             />
           </h3>
 
