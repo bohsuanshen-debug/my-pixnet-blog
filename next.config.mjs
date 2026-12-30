@@ -101,6 +101,12 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // 2026-12-30: 舊痞客邦數字 slug 死連結（文章庫無此篇，GSC 404），永久轉址首頁
+        source: '/posts/12226372696',
+        destination: '/',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.bhmoviediary.com' }],
         destination: 'https://bhmoviediary.com/:path*',
